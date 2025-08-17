@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Star - متجر الأزياء</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #6c63ff;
+      --secondary-color: #f8f9fa;
+      --dark-color: #343a40;
+      --light-color: #f8f9fa;
+    }
+    
+    body {
+      background-color: var(--secondary-color);
+      font-family: 'Segoe UI', 'Tahoma', sans-serif;
+      cursor: default;
+    }
+    
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      margin-bottom: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.08);
+    }
+    
+    .product-img-container {
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    
+    .category-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+    
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    .product-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark-color);
+    }
+    
+    .product-price {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+    
+    .add-to-cart {
+      margin-top: auto;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      padding: 8px 16px;
+    }
+    
+    .add-to-cart:hover {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+    
+    .rating {
+      color: #ffc107;
+      margin-bottom: 0.5rem;
+    }
+    
+    .review {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 1rem;
+    }
+    
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    
+    .section-title {
+      position: relative;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: var(--dark-color);
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--primary-color);
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 10px;
+    }
+    
+    /* Loading animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .product-card {
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    
+    /* Delay animations for grid effect */
+    .product-card:nth-child(1) { animation-delay: 0.1s; }
+    .product-card:nth-child(2) { animation-delay: 0.2s; }
+    .product-card:nth-child(3) { animation-delay: 0.3s; }
+    .product-card:nth-child(4) { animation-delay: 0.4s; }
+    .product-card:nth-child(5) { animation-delay: 0.5s; }
+    .product-card:nth-child(6) { animation-delay: 0.6s; }
+    .product-card:nth-child(7) { animation-delay: 0.7s; }
+    .product-card:nth-child(8) { animation-delay: 0.8s; }
+  </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg" alt="Style Star" width="40" height="40" class="rounded-circle">
+      <span class="fw-bold ms-2" style="color: var(--primary-color);">Style Star</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">🏠 الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">🛍️ المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">🛒 السلة <span class="badge bg-danger" id="cart-count">0</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">📞 اتصل بنا</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">👗 الأقسام</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item category-filter" data-category="blouses">بلوزات</a></li>
+            <li><a class="dropdown-item category-filter" data-category="dresses">فساتين</a></li>
+            <li><a class="dropdown-item category-filter" data-category="pants">بناطيل</a></li>
+            <li><a class="dropdown-item category-filter" data-category="accessories">إكسسوارات</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <form class="d-flex me-2">
+            <input class="form-control form-control-sm me-2" type="search" placeholder="ابحث..." id="searchInput">
+            <button class="btn btn-outline-secondary btn-sm" type="submit">🔎</button>
+          </form>
+        </li>
+        <li class="nav-item me-2">
+          <button class="btn btn-sm btn-outline-dark" onclick="toggleLang()">🌐 EN / AR</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">👤 تسجيل الدخول</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- قسم المنتجات -->
+<div class="container py-5" id="products">
+  <h2 class="section-title">منتجاتنا المميزة</h2>
+  
+  <div class="row g-4">
+    <!-- بلوزات -->
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="blouses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-success category-badge">بلوزات</span>
+          <img src="https://images.pexels.com/photos/1642228/pexels-photo-1642228.jpeg" class="product-img" alt="بلوزة أنيقة">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بلوزة كلاسيكية</h5>
+          <p class="card-text text-muted">بلوزة عمل أنيقة باللون الأسود، تصميم بسيط يناسب جميع المناسبات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">249 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="blouses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-success category-badge">بلوزات</span>
+          <img src="https://images.pexels.com/photos/17243573/pexels-photo-17243573.jpeg" class="product-img" alt="بلوزة أنيقة">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بلوزة سوداء أنيقة</h5>
+          <p class="card-text text-muted">بلوزة قطنية ناعمة باللون الأبيض، مثالية للعمل اليومي.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">229 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="blouses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-success category-badge">بلوزات</span>
+          <img src="https://images.pexels.com/photos/11683552/pexels-photo-11683552.jpeg" class="product-img" alt="بلوزة أنيقة">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بلوزة صيفية </h5>
+          <p class="card-text text-muted">بلوزة قطنية مريحة بتصميم مخطط، مثالية للصيف.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">199 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="blouses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-success category-badge">بلوزات</span>
+          <img src="https://images.pexels.com/photos/11749480/pexels-photo-11749480.jpeg" class="product-img" alt="بلوزة أنيقة">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بلوزة بيضاء مطرزة</h5>
+          <p class="card-text text-muted">بلوزة أنيقة بتطريز يدوي فاخر، مناسبة للعمل والمناسبات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">279 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- فساتين -->
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="dresses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-primary category-badge">فساتين</span>
+          <img src="https://images.pexels.com/photos/4380970/pexels-photo-4380970.jpeg" class="product-img" alt="فستان أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">فستان انيق  </h5>
+          <p class="card-text text-muted">فستان سهرة أنيق باللون الأسود، تصميم عصري للمناسبات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">459 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="dresses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-primary category-badge">فساتين</span>
+          <img src="https://images.pexels.com/photos/12321401/pexels-photo-12321401.jpeg" class="product-img" alt="فستان أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">فستان زهري أنيق</h5>
+          <p class="card-text text-muted">فستان صيفي خفيف باللون الزهري، مثالي للنزهات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">379 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="dresses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-primary category-badge">فساتين</span>
+          <img src="https://images.pexels.com/photos/3687550/pexels-photo-3687550.jpeg" class="product-img" alt="فستان أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">فستان سهره كلاسيكي</h5>
+          <p class="card-text text-muted">فستان زفاف بتصميم كلاسيكي أنيق، خامة فاخرة.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">899 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="dresses">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-primary category-badge">فساتين</span>
+          <img src="https://images.pexels.com/photos/28863348/pexels-photo-28863348.jpeg" class="product-img" alt="فستان أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">فستان زفاف ملكي</h5>
+          <p class="card-text text-muted">فستان زفاف بتصميم ملكي فاخر، تفاصيل دقيقة.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">1299 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- بناطيل -->
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="pants">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-warning text-dark category-badge">بناطيل</span>
+          <img src="https://images.pexels.com/photos/5705067/pexels-photo-5705067.jpeg" class="product-img" alt="بنطال أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بنطال ابيض كلاسيكي</h5>
+          <p class="card-text text-muted">بنطال جينز عالي الجودة، تصميم مريح وعملي.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">349 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="pants">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-warning text-dark category-badge">بناطيل</span>
+          <img src="https://images.pexels.com/photos/17244592/pexels-photo-17244592.jpeg" class="product-img" alt="بنطال أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بنطال أزرق مريح</h5>
+          <p class="card-text text-muted">بنطال قطن مريح باللون الأزرق، مثالي للارتداء اليومي.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">279 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="pants">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-warning text-dark category-badge">بناطيل</span>
+          <img src="https://images.pexels.com/photos/4937223/pexels-photo-4937223.jpeg" class="product-img" alt="بنطال أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">سوت رسمي أسود</h5>
+          <p class="card-text text-muted">سوت عمل أنيق باللون الأسود، تصميم رسمي وعملي.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">319 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="pants">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-warning text-dark category-badge">بناطيل</span>
+          <img src="https://images.pexels.com/photos/7716960/pexels-photo-7716960.jpeg" class="product-img" alt="بنطال أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">بنطال قطن زيتي  </h5>
+          <p class="card-text text-muted">بنطال قطن عصري بتصميم ممزق، يناسب الإطلالات اليومية.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">299 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- إكسسوارات -->
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="accessories">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-info category-badge">إكسسوارات</span>
+          <img src="https://i.pinimg.com/originals/75/ee/e0/75eee0933e4b8567ddb88ad34fd8f4b9.jpg" class="product-img" alt="إكسسوار أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">ساعة يد فاخرة</h5>
+          <p class="card-text text-muted">ساعة يد بتصميم عصري فاخر، تناسب جميع الإطلالات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">599 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="accessories">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-info category-badge">إكسسوارات</span>
+          <img src="https://i.pinimg.com/originals/1f/b3/7b/1fb37b1fc1d1481803e0bd572dd17a0b.jpg" class="product-img" alt="إكسسوار أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">عقد أنيق</h5>
+          <p class="card-text text-muted">عقد بتصميم عصري أنيق، يضيف لمسة جمالية للإطلالة.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">199 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="accessories">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-info category-badge">إكسسوارات</span>
+          <img src="https://i.pinimg.com/originals/4f/c5/c6/4fc5c6547e5205fe2079fd30226e7e44.jpg" class="product-img" alt="إكسسوار أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">سوار فاخر</h5>
+          <p class="card-text text-muted">سوار بتصميم عصري فاخر، يناسب جميع المناسبات.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">179 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 col-xl-3" data-category="accessories">
+      <div class="card shadow-sm product-card">
+        <div class="product-img-container">
+          <span class="badge bg-info category-badge">إكسسوارات</span>
+          <img src="https://i.pinimg.com/originals/fb/f8/0e/fbf80e67fa97a371a0e235be5e2be6f8.png" class="product-img" alt="إكسسوار أنيق">
+        </div>
+        <div class="card-body">
+          <h5 class="product-title">حلق أذن ماسي</h5>
+          <p class="card-text text-muted">حلق أذن بتصميم ماسي أنيق، يضيف لمسة أنوثة.</p>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="product-price">249 جنيه</p>
+          <a href="cart.html" class="btn btn-outline-dark add-to-cart"><i class="bi bi-cart-plus"></i> أضف إلى السلة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="text-center mt-5">
+    <a href="view more products.html" class="btn btn-primary btn-lg px-5 py-2" id="loadMore">عرض المزيد من المنتجات</a>
+  </div>
+</div>
+
+<!-- تذييل الصفحة -->
+<footer class="bg-dark text-white py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5 class="mb-3">عن Style Star</h5>
+        <p>متجرنا يقدم أحدث صيحات الموضة بجودة عالية وأسعار تنافسية، مع خدمة عملاء مميزة.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="mb-3">روابط سريعة</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">الرئيسية</a></li>
+          <li><a href="#products" class="text-white text-decoration-none">المنتجات</a></li>
+          <li><a href="cart.html" class="text-white text-decoration-none">سلة التسوق</a></li>
+          <li><a href="#contact" class="text-white text-decoration-none">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="mb-3">تواصل معنا</h5>
+        <p><i class="bi bi-envelope me-2"></i> info@stylestar.com</p>
+        <p><i class="bi bi-phone me-2"></i> +20 123 456 7890</p>
+        <div class="social-icons mt-3">
+          <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="my-4 bg-light">
+    <div class="text-center">
+      <p class="mb-0">© 2025 جميع الحقوق محفوظة لمتجر Style Star</p>
+    </div>
+  </div>
+</footer>
+
+<!-- نموذج تسجيل الدخول (مخفي) -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">تسجيل الدخول</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="loginEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">كلمة المرور</label>
+            <input type="password" class="form-control" id="loginPassword" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">تسجيل الدخول</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // وظيفة تبديل اللغة
+  function toggleLang() {
+    alert('سيتم تبديل اللغة في الإصدارات القادمة');
+  }
+  
+  // وظيفة زيادة عدد العناصر في السلة
+  document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // زيادة العداد
+      const cartCount = document.getElementById('cart-count');
+      let count = parseInt(cartCount.textContent);
+      cartCount.textContent = count + 1;
+      
+      // تأثير الإضافة
+      const originalText = this.innerHTML;
+      const originalClass = this.className;
+      this.innerHTML = '<i class="bi bi-check-circle"></i> تمت الإضافة';
+      this.className = originalClass.replace('btn-outline-dark', 'btn-success');
+      
+      // الانتقال إلى صفحة السلة بعد التأثير
+      setTimeout(() => {
+        window.location.href = this.getAttribute('href');
+      }, 1500);
+    });
+  });
+  
+  // تأثير التمرير للنافبار
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+  
+  // تصفية المنتجات حسب الفئة
+  document.querySelectorAll('.category-filter').forEach(filter => {
+    filter.addEventListener('click', function(e) {
+      e.preventDefault();
+      const category = this.getAttribute('data-category');
+      
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.parentElement.getAttribute('data-category') === category) {
+          card.parentElement.style.display = 'block';
+        } else {
+          card.parentElement.style.display = 'none';
+        }
+      });
+    });
+  });
+  
+  // تأثيرات ظهور المنتجات عند التمرير
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.product-card').forEach(card => {
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>

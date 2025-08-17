@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفح الإكسسوارات - متجر إلكتروني</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-image: url('https://i.pinimg.com/originals/31/11/1d/31111d7cf8945f391c4b8cd79f8a3c8a.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #eee;
+            font-size: 18px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 250px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .view-btn, .add-to-cart {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .view-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .add-to-cart {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .header {
+                height: 250px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-overlay">
+            <h1>إكسسوارات نسائية أنيقة</h1>
+            <p>اكتشف أحدث صيحات الإكسسوارات من مجموعتنا المميزة</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="product-grid">
+            <!-- اكسسوارات انيقه -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/9a/5a/c2/9a5ac2721a71b0aa003323e994f2993f.jpg" alt="اكسسوارات انيقه">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">مجموعة إكسسوارات أنيقة</h3>
+                    <div class="product-price">189 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('مجموعة إكسسوارات أنيقة', '189 ر.س', 'https://i.pinimg.com/originals/9a/5a/c2/9a5ac2721a71b0aa003323e994f2993f.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('مجموعة إكسسوارات أنيقة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- اكسسوار سيلفر -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/e3/40/7f/e3407fbcc9747cec6edebf3384fa6874.jpg" alt="اكسسوار سيلفر">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">إكسسوار سيلفر كلاسيكي</h3>
+                    <div class="product-price">149 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('إكسسوار سيلفر كلاسيكي', '149 ر.س', 'https://i.pinimg.com/originals/e3/40/7f/e3407fbcc9747cec6edebf3384fa6874.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('إكسسوار سيلفر كلاسيكي')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- انسيال -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/6d/c1/9c/6dc19ccbe5161e68e757d3ed88b44eac.jpg" alt="انسيال">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">إنسيال ذهبي أنيق</h3>
+                    <div class="product-price">129 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('إنسيال ذهبي أنيق', '129 ر.س', 'https://i.pinimg.com/originals/6d/c1/9c/6dc19ccbe5161e68e757d3ed88b44eac.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('إنسيال ذهبي أنيق')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تشكيله خواتم -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/de/bd/86/debd86de0ee54052e72d0394c2ef0290.jpg" alt="تشكيله خواتم">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">تشكيلة خواتم مميزة</h3>
+                    <div class="product-price">199 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('تشكيلة خواتم مميزة', '199 ر.س', 'https://i.pinimg.com/originals/de/bd/86/debd86de0ee54052e72d0394c2ef0290.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('تشكيلة خواتم مميزة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سلسله رقيقه -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/f5/42/73/f542735b2a22571e40b346b77c3c45d0.jpg" alt="سلسله رقيقه">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سلسلة رقيقة أنيقة</h3>
+                    <div class="product-price">159 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('سلسلة رقيقة أنيقة', '159 ر.س', 'https://i.pinimg.com/originals/f5/42/73/f542735b2a22571e40b346b77c3c45d0.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('سلسلة رقيقة أنيقة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خواتم رائعه -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/c7/24/e4/c724e49407ae405da5aa81ed12d0b181.jpg" alt="خواتم رائعه">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">خواتم رائعة بتصميمات متنوعة</h3>
+                    <div class="product-price">179 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('خواتم رائعة بتصميمات متنوعة', '179 ر.س', 'https://i.pinimg.com/originals/c7/24/e4/c724e49407ae405da5aa81ed12d0b181.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('خواتم رائعة بتصميمات متنوعة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سلسله بحر -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/4d/48/47/4d48473a53c203ab3e0de5362106aa08.jpg" alt="سلسله بحر">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سلسلة بحرية أنيقة</h3>
+                    <div class="product-price">139 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('سلسلة بحرية أنيقة', '139 ر.س', 'https://i.pinimg.com/originals/4d/48/47/4d48473a53c203ab3e0de5362106aa08.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('سلسلة بحرية أنيقة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سلسله خرز -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/5e/df/50/5edf505e09195254aa086c0df791f7a8.jpg" alt="سلسله خرز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سلسلة خرز ملونة</h3>
+                    <div class="product-price">119 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('سلسلة خرز ملونة', '119 ر.س', 'https://i.pinimg.com/originals/5e/df/50/5edf505e09195254aa086c0df791f7a8.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('سلسلة خرز ملونة')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوليه استانلس كامل -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/63/d8/80/63d8801d2db8e9952f1798ae0d64d9a5.jpg" alt="كوليه استانلس كامل">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوليه استانلس ستيل</h3>
+                    <div class="product-price">169 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوليه استانلس ستيل', '169 ر.س', 'https://i.pinimg.com/originals/63/d8/80/63d8801d2db8e9952f1798ae0d64d9a5.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوليه استانلس ستيل')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سلسله انيقه -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/1d/3b/c1/1d3bc11adc2d179609a3075dd776eb62.jpg" alt="سلسله انيقه">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سلسلة أنيقة بتصميم مميز</h3>
+                    <div class="product-price">149 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('سلسلة أنيقة بتصميم مميز', '149 ر.س', 'https://i.pinimg.com/originals/1d/3b/c1/1d3bc11adc2d179609a3075dd776eb62.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('سلسلة أنيقة بتصميم مميز')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalProductTitle"></h2>
+            <img id="modalProductImage" src="" alt="Product Image" style="max-width: 100%; height: 300px; object-fit: contain; margin: 15px 0;">
+            <p id="modalProductPrice" style="font-size: 20px; color: #4CAF50; font-weight: bold;"></p>
+            <button class="add-to-cart" onclick="addToCartFromModal()" style="padding: 10px 20px; margin-top: 15px;">إضافة للسلة</button>
+        </div>
+    </div>
+    
+    <script>
+        // Function to show product details in modal
+        function showProductDetails(title, price, imageUrl) {
+            document.getElementById('modalProductTitle').textContent = title;
+            document.getElementById('modalProductPrice').textContent = price;
+            document.getElementById('modalProductImage').src = imageUrl;
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        // Function to add product to cart
+        function addToCart(productName) {
+            alert('تمت إضافة "' + productName + '" إلى سلة التسوق');
+            // Here you can add actual cart functionality
+        }
+        
+        // Function to add product to cart from modal
+        function addToCartFromModal() {
+            const productName = document.getElementById('modalProductTitle').textContent;
+            addToCart(productName);
+            closeModal();
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

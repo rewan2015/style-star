@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب | Style Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6D8B74; /* أخضر مريح */
+            --secondary-color: #EFEAD8; /* بيج فاتح */
+            --accent-color: #D0C9C0; /* بيج متوسط */
+            --text-color: #5F7161; /* أخضر غامق للقراءة */
+            --light-color: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-image: url('https://i.pinimg.com/736x/f1/99/9c/f1999ce457044447456370aed8c57849.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85); /* طبقة بيضاء شفافة */
+            z-index: -1;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid var(--accent-color);
+        }
+        
+        .confirmation-header {
+            background: linear-gradient(135deg, var(--primary-color), #8BA989);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            animation: bounce 1s ease;
+        }
+        
+        .confirmation-body {
+            padding: 2.5rem;
+            background-color: var(--light-color);
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .detail-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-title i {
+            margin-left: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .order-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-left: 1.5rem;
+            border: 1px solid var(--accent-color);
+        }
+        
+        .item-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .order-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--accent-color);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--accent-color);
+        }
+        
+        .total-row {
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 2px solid var(--primary-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .btn-continue {
+            background: linear-gradient(135deg, var(--primary-color), #8BA989);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-continue:hover {
+            background: linear-gradient(135deg, #5F7161, var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(109, 139, 116, 0.3);
+            color: white;
+        }
+        
+        .track-order {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .track-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            background: var(--secondary-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-container {
+                margin: 1rem;
+                border-radius: 12px;
+            }
+            
+            .confirmation-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .confirmation-body {
+                padding: 1.5rem;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-img {
+                margin-left: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+    <!-- Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- طبقة التغميق -->
+    <div class="overlay"></div>
+    
+    <div class="container py-5">
+        <div class="confirmation-container">
+            <div class="confirmation-header">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>تم تأكيد طلبك بنجاح!</h2>
+                <p class="mb-0">شكراً لثقتك بنا، سنقوم بتجهيز طلبك بأسرع وقت ممكن</p>
+            </div>
+            
+            <div class="confirmation-body">
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-info-circle"></i> معلومات الطلب
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>رقم الطلب:</strong> <span class="track-number">#STYLE-2023-7584</span></p>
+                            <p><strong>تاريخ الطلب:</strong> 15 نوفمبر 2023</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>حالة الطلب:</strong> <span style="color: var(--primary-color);">قيد التجهيز</span></p>
+                            <p><strong>طريقة الدفع:</strong> الدفع عند الاستلام</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-truck"></i> معلومات الشحن
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>الاسم:</strong> أحمد محمد</p>
+                            <p><strong>البريد الإلكتروني:</strong> ahmed@example.com</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>رقم الهاتف:</strong> +20 123 456 7890</p>
+                            <p><strong>العنوان:</strong> 123 شارع النخيل، القاهرة، مصر</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 class="mb-4" style="color: var(--primary-color);">تفاصيل الطلب</h4>
+                <div class="order-item">
+                    <img src="https://via.placeholder.com/200x200?text=T-Shirt" class="item-img" alt="تيشيرت">
+                    <div class="item-details">
+                        <div class="item-title">تيشيرت رجالي - أزرق</div>
+                        <div>الحجم: L</div>
+                        <div>الكمية: 1</div>
+                    </div>
+                    <div class="item-price">200 ج.م</div>
+                </div>
+                
+                <div class="order-item">
+                    <img src="https://via.placeholder.com/200x200?text=Jeans" class="item-img" alt="جينز">
+                    <div class="item-details">
+                        <div class="item-title">جينز أزرق داكن</div>
+                        <div>الحجم: 32</div>
+                        <div>الكمية: 1</div>
+                    </div>
+                    <div class="item-price">350 ج.م</div>
+                </div>
+                
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>الإجمالي:</span>
+                        <span>550 ج.م</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الشحن:</span>
+                        <span>50 ج.م</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الخصم:</span>
+                        <span>0 ج.م</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>المجموع النهائي:</span>
+                        <span>600 ج.م</span>
+                    </div>
+                </div>
+                
+                <div class="track-order">
+                    <p>يمكنك تتبع حالة طلبك باستخدام رقم التتبع أعلاه</p>
+                    <a href="index.html" class="btn btn-continue">
+                        <i class="fas fa-home me-2"></i> العودة إلى الصفحة الرئيسية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج إلغاء الطلب</title>
+    <style>
+        /* التصميم العام */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #e74c3c;
+            outline: none;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .policy-box {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .policy-box h3 {
+            margin-top: 0;
+            color: #e74c3c;
+        }
+        
+        .policy-box ul {
+            padding-right: 20px;
+        }
+        
+        /* رسائل الخطأ */
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* نافذة التأكيد */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            text-align: center;
+            animation: modalopen 0.5s;
+        }
+        
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close-btn {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>إلغاء الطلب</h1>
+        <p>إذا كنت ترغب في إلغاء طلبك، يرجى ملء النموذج التالي وسنتواصل معك خلال 24 ساعة.</p>
+        
+        <form id="cancelOrderForm">
+            <div class="form-group">
+                <label for="orderNumber">رقم الطلب *</label>
+                <input type="text" id="orderNumber" placeholder="مثال: ORD-12345">
+                <div id="orderNumberError" class="error-message">يرجى إدخال رقم الطلب</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="customerEmail">البريد الإلكتروني *</label>
+                <input type="email" id="customerEmail" placeholder="example@domain.com">
+                <div id="emailError" class="error-message">يرجى إدخال بريد إلكتروني صحيح</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="cancelReason">سبب الإلغاء *</label>
+                <select id="cancelReason">
+                    <option value="">-- اختر سبب الإلغاء --</option>
+                    <option value="change-mind">تغيرت رأيي</option>
+                    <option value="high-price">السعر مرتفع</option>
+                    <option value="found-cheaper">وجدت سعراً أفضل</option>
+                    <option value="late-delivery">تأخر الشحن</option>
+                    <option value="duplicate-order">طلب مكرر</option>
+                    <option value="other">سبب آخر</option>
+                </select>
+                <div id="reasonError" class="error-message">يرجى اختيار سبب الإلغاء</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="additionalNotes">ملاحظات إضافية (اختياري)</label>
+                <textarea id="additionalNotes" placeholder="يمكنك كتابة أي تفاصيل إضافية هنا..."></textarea>
+            </div>
+            
+            <button type="submit">إرسال طلب الإلغاء</button>
+        </form>
+        
+        <div class="policy-box">
+            <h3>سياسة الإلغاء والاسترجاع</h3>
+            <ul>
+                <li>يمكنك إلغاء الطلب خلال 24 ساعة من الشراء.</li>
+                <li>سيتم إرجاع المبلغ خلال 3-5 أيام عمل.</li>
+                <li>للاستفسارات العاجلة، اتصل بنا على <strong>0123456789</strong>.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- نافذة التأكيد -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>تم استلام طلبك بنجاح!</h2>
+            <p id="confirmationMessage">سنقوم بمراجعة طلب الإلغاء والتواصل معك على البريد الإلكتروني خلال 24 ساعة.</p>
+            <button id="closeModalBtn" style="width: auto; padding: 10px 25px; margin-top: 20px;">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('cancelOrderForm');
+            const modal = document.getElementById('confirmationModal');
+            const closeBtn = document.querySelector('.close-btn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            // إرسال النموذج
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من البيانات
+                if (validateForm()) {
+                    // هنا يمكنك إضافة كود لإرسال البيانات إلى السيرفر
+                    const formData = {
+                        orderNumber: document.getElementById('orderNumber').value,
+                        email: document.getElementById('customerEmail').value,
+                        reason: document.getElementById('cancelReason').value,
+                        notes: document.getElementById('additionalNotes').value
+                    };
+                    
+                    console.log('بيانات النموذج:', formData);
+                    
+                    // إظهار نافذة التأكيد
+                    showConfirmation(formData);
+                }
+            });
+            
+            // إغلاق النافذة
+            closeBtn.addEventListener('click', closeModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // دالة التحقق من البيانات
+            function validateForm() {
+                let isValid = true;
+                const orderNumber = document.getElementById('orderNumber').value;
+                const email = document.getElementById('customerEmail').value;
+                const reason = document.getElementById('cancelReason').value;
+                
+                // التحقق من رقم الطلب
+                if (orderNumber.trim() === '') {
+                    document.getElementById('orderNumberError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('orderNumberError').style.display = 'none';
+                }
+                
+                // التحقق من البريد الإلكتروني
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').style.display = 'none';
+                }
+                
+                // التحقق من سبب الإلغاء
+                if (reason === '') {
+                    document.getElementById('reasonError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('reasonError').style.display = 'none';
+                }
+                
+                return isValid;
+            }
+            
+            // دالة عرض تأكيد الإرسال
+            function showConfirmation(data) {
+                const message = `تم استلام طلب إلغاء للطلب رقم <strong>${data.orderNumber}</strong>. 
+                                سنتواصل معك على <strong>${data.email}</strong> خلال 24 ساعة.`;
+                
+                document.getElementById('confirmationMessage').innerHTML = message;
+                modal.style.display = 'block';
+                
+                // إعادة تعيين النموذج بعد التأكيد
+                form.reset();
+            }
+            
+            // دالة إغلاق النافذة
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

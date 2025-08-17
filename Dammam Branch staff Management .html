@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة فرع الدمام - نظام E-commerce</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* أنماط الكاروسيل */
+        .branch-carousel {
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+        }
+        
+        .branch-carousel .carousel-item img {
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.9);
+        }
+        
+        .branch-carousel .carousel-caption {
+            background-color: rgba(0,0,0,0.6);
+            border-radius: 10px;
+            padding: 15px;
+            bottom: 20px;
+            right: 20px;
+            left: auto;
+            width: 40%;
+            text-align: right;
+        }
+        
+        .branch-carousel .carousel-indicators {
+            margin-bottom: 10px;
+        }
+        
+        .branch-carousel .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 5px;
+            margin-right: 5px;
+            background-color: #fff;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        
+        .branch-carousel .carousel-indicators .active {
+            opacity: 1;
+            background-color: #4b6cb7;
+        }
+        
+        .branch-carousel .carousel-control-prev,
+        .branch-carousel .carousel-control-next {
+            width: 5%;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .branch-carousel .carousel-control-prev:hover,
+        .branch-carousel .carousel-control-next:hover {
+            opacity: 1;
+        }
+
+        /* أنماط عامة */
+        .branch-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .staff-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .status-active {
+            color: #198754;
+        }
+        .status-inactive {
+            color: #dc3545;
+        }
+        .role-manager {
+            background-color: #6f42c1 !important;
+        }
+        .role-supervisor {
+            background-color: #d63384 !important;
+        }
+        .role-staff {
+            background-color: #fd7e14 !important;
+        }
+        .branch-info-card {
+            border-left: 4px solid #0d6efd;
+        }
+        .stats-card {
+            transition: all 0.3s ease;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        body {
+            background-image: url('https://i.pinimg.com/originals/a8/79/cf/a879cf8cf2cfa0f1de8d8cec184c022e.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        main {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            margin: 20px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        .sidebar {
+            background-color: rgba(33, 37, 41, 0.9);
+            color: white;
+        }
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .sales-chart-container {
+            height: 400px;
+            overflow: hidden;
+        }
+        .sales-chart-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sub-menu {
+            list-style: none;
+            padding-right: 0;
+        }
+        .recent-orders {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nav-link {
+            color: #e9ecef;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            color: #fff;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .nav-link.active {
+            color: #fff;
+            background-color: rgba(13,110,253,0.5);
+        }
+        .branch-links {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        .branch-links .nav-link {
+            padding: 8px 10px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- القائمة الجانبية -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="sidebar-header text-center mb-3">
+                        <img src="https://i.pinimg.com/originals/a8/79/cf/a879cf8cf2cfa0f1de8d8cec184c022e.jpg" alt="شعار الفرع" class="img-fluid rounded-circle" width="80">
+                        <h5 class="mt-2">فرع الدمام</h5>
+                        <p class="text-muted small">إدارة الطلبات والمخزون</p>
+                    </div>
+
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                لوحة التحكم
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                <i class="bi bi-cart-check me-2"></i>
+                                الطلبات
+                                <span class="badge bg-primary float-start">15</span>
+                            </a>
+                            <ul class="sub-menu ps-4">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-hourglass-split me-1"></i>
+                                        قيد الانتظار
+                                        <span class="badge bg-warning float-start">5</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-truck me-1"></i>
+                                        قيد التجهيز
+                                        <span class="badge bg-info float-start">7</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        مكتملة
+                                        <span class="badge bg-success float-start">3</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        ملغاة
+                                        <span class="badge bg-danger float-start">0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-people me-2"></i>
+                                العملاء
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-box-seam me-2"></i>
+                                المخزون
+                                <span class="badge bg-success float-start">1,842</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-graph-up me-2"></i>
+                                التقارير
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-gear me-2"></i>
+                                الإعدادات
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- روابط الفروع الأخرى -->
+                    <div class="branch-links">
+                        <h6 class="text-center mb-3">
+                            <i class="bi bi-shop me-1"></i>
+                            الفروع الأخرى
+                        </h6>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="jaddah branch staff.html">
+                                    <i class="bi bi-building me-2"></i>
+                                    فرع جدة
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="Riyadh branch staff management.html">
+                                    <i class="bi bi-building me-2"></i>
+                                    فرع الرياض
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h6 class="text-center mb-3 text-dark">
+                            <i class="bi bi-clock-history me-1"></i>
+                            أحدث الطلبات
+                        </h6>
+                        <ul class="list-group list-group-flush recent-orders">
+                            <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                <div>
+                                    <small class="d-block">#DMM-1025</small>
+                                    <small class="text-muted">أحمد علي</small>
+                                </div>
+                                <span class="badge bg-info">قيد التجهيز</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                <div>
+                                    <small class="d-block">#DMM-1024</small>
+                                    <small class="text-muted">سامي عبدالله</small>
+                                </div>
+                                <span class="badge bg-warning">قيد الانتظار</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+                                <div>
+                                    <small class="d-block">#DMM-1023</small>
+                                    <small class="text-muted">نورة محمد</small>
+                                </div>
+                                <span class="badge bg-success">مكتمل</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="btn btn-sm btn-outline-primary w-100 mt-2">
+                            <i class="bi bi-list-ul me-1"></i>
+                            عرض الكل
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <!-- الكاروسيل المضاف -->
+                <div id="branchCarousel" class="carousel slide branch-carousel" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://i.pinimg.com/originals/eb/d6/06/ebd60683f2341256394e4cb5f3d98ea5.jpg" class="d-block w-100" alt="فرع الدمام">
+                            <div class="carousel-caption d-none d-md-block">80
+                                <h5>فرع الدمام الرئيسي</h5>
+                                <p>أحدث فروعنا في المنطقة الشرقية</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="عروض الموظفين">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>عروض حصرية للموظفين</h5>
+                                <p>خصومات وتسهيلات خاصة بموظفي الفرع</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.pinimg.com/originals/66/af/3e/66af3e2306fa7be6ff314a28f0abe535.jpg" class="d-block w-100" alt="منتجات جديدة">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>منتجات جديدة</h5>
+                                <p>أحدث المنتجات المتوفرة في فرع الدمام</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#branchCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#branchCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <!-- معلومات الفرع -->
+                <div class="card branch-info-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <img src="https://maps.googleapis.com/maps/api/staticmap?center=Dammam&zoom=13&size=200x100&key=YOUR_API_KEY" alt="خريطة فرع الدمام" class="branch-avatar me-3">
+                                <div>
+                                    <h2 class="mb-1">فرع الدمام</h2>
+                                    <p class="mb-1 text-muted">الفرع الشرقي - المنطقة الشرقية</p>
+                                    <p class="mb-0"><i class="bi bi-geo-alt-fill text-danger"></i> الدمام، شارع الملك عبدالله</p>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#editBranchModal">
+                                    <i class="bi bi-pencil"></i> تعديل بيانات الفرع
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="bi bi-printer"></i> طباعة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إحصائيات الفرع -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">عدد الموظفين</h6>
+                                        <h3 class="mb-0">26</h3>
+                                    </div>
+                                    <div class="bg-primary bg-opacity-10 p-3 rounded">
+                                        <i class="bi bi-people-fill text-primary" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">مبيعات الشهر</h6>
+                                        <h3 class="mb-0">148,750 ر.س</h3>
+                                    </div>
+                                    <div class="bg-success bg-opacity-10 p-3 rounded">
+                                        <i class="bi bi-currency-exchange text-success" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">المنتجات في المخزن</h6>
+                                        <h3 class="mb-0">1,842</h3>
+                                    </div>
+                                    <div class="bg-warning bg-opacity-10 p-3 rounded">
+                                        <i class="bi bi-box-seam text-warning" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">تقييم الفرع</h6>
+                                        <h3 class="mb-0">4.8 <small class="text-muted">/ 5</small></h3>
+                                    </div>
+                                    <div class="bg-info bg-opacity-10 p-3 rounded">
+                                        <i class="bi bi-star-fill text-info" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويبات إدارة الفرع -->
+                <ul class="nav nav-tabs mb-4" id="branchTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff" type="button" role="tab">
+                            <i class="bi bi-people-fill me-1"></i> الموظفون
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="inventory-tab" data-bs-toggle="tab" data-bs-target="#inventory" type="button" role="tab">
+                            <i class="bi bi-box-seam me-1"></i> المخزون
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="sales-tab" data-bs-toggle="tab" data-bs-target="#sales" type="button" role="tab">
+                            <i class="bi bi-graph-up me-1"></i> المبيعات
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab">
+                            <i class="bi bi-gear-fill me-1"></i> الإعدادات
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- محتوى التبويبات -->
+                <div class="tab-content" id="branchTabsContent">
+                    <!-- تبويب الموظفين -->
+                    <div class="tab-pane fade show active" id="staff" role="tabpanel">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h2 class="h4"><i class="bi bi-people-fill me-2"></i> إدارة موظفي الفرع</h2>
+                            <div class="btn-toolbar mb-2 mb-md-0">
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+                                    <i class="bi bi-plus-circle me-1"></i> إضافة موظف
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- جدول الموظفين -->
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>الموظف</th>
+                                                <th>المسمى الوظيفي</th>
+                                                <th>رقم الجوال</th>
+                                                <th>تاريخ التعيين</th>
+                                                <th>الحالة</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="staff-avatar me-2">
+                                                        <div>
+                                                            <div>عبدالله سعيد</div>
+                                                            <small class="text-muted">مدير الفرع</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>مدير فرع</td>
+                                                <td>0501234567</td>
+                                                <td>2022-05-15</td>
+                                                <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editStaffModal">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="staff-avatar me-2">
+                                                        <div>
+                                                            <div>نوف محمد</div>
+                                                            <small class="text-muted">مشرفة مبيعات</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>مشرفة مبيعات</td>
+                                                <td>0557654321</td>
+                                                <td>2023-01-10</td>
+                                                <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://i.pinimg.com/originals/31/81/83/318183f99515fabeead46c4e3b0a1f3c.jpg" alt="صورة الموظف" class="staff-avatar me-2">
+                                                        <div>
+                                                            <div>سارة أحمد</div>
+                                                            <small class="text-muted">مندوبة مبيعات</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>مندوبة مبيعات</td>
+                                                <td>0543210987</td>
+                                                <td>2023-11-05</td>
+                                                <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://i.pinimg.com/originals/96/ef/a5/96efa53e7b5a1d9f419b70da2164858a.jpg" alt="صورة الموظف" class="staff-avatar me-2">
+                                                        <div>
+                                                            <div>خالد عبدالرحمن</div>
+                                                            <small class="text-muted">مسؤول مخزن</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>مسؤول مخزن</td>
+                                                <td>0534567890</td>
+                                                <td>2023-12-15</td>
+                                                <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب المخزون -->
+                    <div class="tab-pane fade" id="inventory" role="tabpanel">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h2 class="h4"><i class="bi bi-box-seam me-2"></i> إدارة مخزون الفرع</h2>
+                            <div class="btn-toolbar mb-2 mb-md-0">
+                                <button class="btn btn-primary me-2">
+                                    <i class="bi bi-plus-circle me-1"></i> إضافة منتج
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="bi bi-download me-1"></i> تصدير
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle-fill me-2"></i> مخزون فرع الدمام يحتوي حالياً على 1,842 منتج
+                        </div>
+
+                        <!-- جدول المخزون -->
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>الصورة</th>
+                                                <th>اسم المنتج</th>
+                                                <th>الكمية</th>
+                                                <th>السعر</th>
+                                                <th>آخر تحديث</th>
+                                                <th>الحالة</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td><img src="https://i.pinimg.com/originals/7d/bf/a8/7dbfa80a5f413939714b129833637c90.jpg" alt="صورة المنتج" class="product-img"></td>
+                                                <td>فستان أنيق صيفي</td>
+                                                <td>42</td>
+                                                <td>199 ر.س</td>
+                                                <td>2023-12-15</td>
+                                                <td><span class="badge bg-success">متوفر</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td><img src="https://i.pinimg.com/originals/23/27/30/232730866b14273b18e4bc986e337a9d.jpg" alt="صورة المنتج" class="product-img"></td>
+                                                <td>حذاء شيك</td>
+                                                <td>38</td>
+                                                <td>249 ر.س</td>
+                                                <td>2023-12-18</td>
+                                                <td><span class="badge bg-success">متوفر</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td><img src="https://i.pinimg.com/originals/f2/23/7c/f2237c8b98aa3d357b702d4a4c6a1bbc.jpg" alt="صورة المنتج" class="product-img"></td>
+                                                <td>إكسسوار مودرن</td>
+                                                <td>65</td>
+                                                <td>99 ر.س</td>
+                                                <td>2023-12-20</td>
+                                                <td><span class="badge bg-success">متوفر</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب المبيعات -->
+                    <div class="tab-pane fade" id="sales" role="tabpanel">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h2 class="h4"><i class="bi bi-graph-up me-2"></i> تقارير مبيعات الفرع</h2>
+                            <div class="btn-toolbar mb-2 mb-md-0">
+                                <div class="btn-group me-2">
+                                    <button type="button" class="btn btn-outline-secondary">اليوم</button>
+                                    <button type="button" class="btn btn-outline-secondary">الأسبوع</button>
+                                    <button type="button" class="btn btn-outline-secondary active">الشهر</button>
+                                    <button type="button" class="btn btn-outline-secondary">السنة</button>
+                                </div>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="bi bi-download me-1"></i> تصدير
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- رسوم بيانية للمبيعات -->
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">مبيعات الشهر الحالي</h6>
+                                        <div class="sales-chart-container">
+                                            <img src="https://template.canva.com/EAFzYukBK2Q/1/0/1600w-HbgUA7FHHQY.jpg" alt="رسم بياني للمبيعات" class="sales-chart-img">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">أفضل المنتجات مبيعاً</h6>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://img.kwcdn.com/product/open/2023-12-29/1703835632330-5254af1445474ca7bb9082e4d646f0a3-goods.jpeg" width="40" height="40" class="rounded me-2">
+                                                    فستان أنيق صيفي
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">56</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://i.pinimg.com/originals/97/cc/e8/97cce8329b081f60800e1481cb40495a.jpg" width="40" height="40" class="rounded me-2">
+                                                    حذاء شيك
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">42</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://i.pinimg.com/originals/f2/23/7c/f2237c8b98aa3d357b702d4a4c6a1bbc.jpg" width="40" height="40" class="rounded me-2">
+                                                    إكسسوار مودرن
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">38</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://i.pinimg.com/originals/7d/bf/a8/7dbfa80a5f413939714b129833637c90.jpg" width="40" height="40" class="rounded me-2">
+                                                    فستان سهرة
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">32</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب الإعدادات -->
+                    <div class="tab-pane fade" id="settings" role="tabpanel">
+                        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h2 class="h4"><i class="bi bi-gear-fill me-2"></i> إعدادات فرع الدمام</h2>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">معلومات الفرع الأساسية</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label class="form-label">اسم الفرع</label>
+                                                <input type="text" class="form-control" value="فرع الدمام">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">عنوان الفرع</label>
+                                                <textarea class="form-control" rows="2">الدمام، شارع الملك عبدالله</textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">رقم الجوال</label>
+                                                <input type="tel" class="form-control" value="0131234567">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">أوقات العمل</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label class="form-label">أيام العمل</label>
+                                                <select class="form-select" multiple>
+                                                    <option selected>الأحد</option>
+                                                    <option selected>الإثنين</option>
+                                                    <option selected>الثلاثاء</option>
+                                                    <option selected>الأربعاء</option>
+                                                    <option selected>الخميس</option>
+                                                    <option>الجمعة</option>
+                                                    <option>السبت</option>
+                                                </select>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">وقت الفتح</label>
+                                                    <input type="time" class="form-control" value="09:00">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">وقت الإغلاق</label>
+                                                    <input type="time" class="form-control" value="22:00">
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- نماذج الإدارة -->
+    <!-- نموذج إضافة موظف -->
+    <div class="modal fade" id="addStaffModal" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addStaffModalLabel">إضافة موظف لفرع الدمام</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addStaffForm">
+                        <div class="mb-3">
+                            <label for="staffName" class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="staffName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="staffEmail" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="staffEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="staffMobile" class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" id="staffMobile" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="staffPosition" class="form-label">المسمى الوظيفي</label>
+                            <select class="form-select" id="staffPosition" required>
+                                <option value="">اختر المسمى الوظيفي</option>
+                                <option value="manager">مدير فرع</option>
+                                <option value="sales">مندوب مبيعات</option>
+                                <option value="cashier">كاشير</option>
+                                <option value="storage">مسؤول مخزن</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="staffBranch" class="form-label">الفرع</label>
+                            <input type="text" class="form-control" id="staffBranch" value="فرع الدمام" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label for="staffAvatar" class="form-label">صورة الموظف</label>
+                            <input class="form-control" type="file" id="staffAvatar" accept="image/*">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" form="addStaffForm" class="btn btn-primary">حفظ الموظف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تعديل بيانات الفرع -->
+    <div class="modal fade" id="editBranchModal" tabindex="-1" aria-labelledby="editBranchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editBranchModalLabel">تعديل بيانات فرع الدمام</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editBranchForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="branchName" class="form-label">اسم الفرع</label>
+                                <input type="text" class="form-control" id="branchName" value="فرع الدمام" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="branchPhone" class="form-label">هاتف الفرع</label>
+                                <input type="tel" class="form-control" id="branchPhone" value="0131234567" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchAddress" class="form-label">عنوان الفرع</label>
+                            <textarea class="form-control" id="branchAddress" rows="2" required>الدمام، شارع الملك عبدالله</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchManager" class="form-label">مدير الفرع</label>
+                            <select class="form-select" id="branchManager" required>
+                                <option value="1" selected>عبدالله سعيد</option>
+                                <option value="2">محمد أحمد</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchImage" class="form-label">صورة الفرع</label>
+                            <input class="form-control" type="file" id="branchImage" accept="image/*">
+                            <div class="mt-2">
+                                <img src="https://via.placeholder.com/400x200?text=Branch+Image" alt="صورة الفرع الحالية" class="img-thumbnail" width="200">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" form="editBranchForm" class="btn btn-primary">حفظ التعديلات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تفعيل الكاروسيل مع تغيير تلقائي كل 5 ثواني
+            const myCarousel = new bootstrap.Carousel(document.getElementById('branchCarousel'), {
+                interval: 5000,
+                ride: 'carousel'
+            });
+            
+            // تفعيل تبويبات الفرع
+            var branchTabs = new bootstrap.Tab(document.getElementById('staff-tab'));
+            
+            // يمكنك إضافة المزيد من الأكواد هنا
+        });
+    </script>
+</body>
+</html>

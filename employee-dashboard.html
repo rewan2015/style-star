@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الموظف - Style Star</title>
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #2e59d9;
+            --success-color: #1cc88a;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            border: 2px solid white;
+        }
+        .dashboard {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 15px;
+            height: fit-content;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(78, 115, 223, 0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .sidebar-menu i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        .main-content {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .stat-card h3 {
+            margin-top: 0;
+            color: #555;
+            font-size: 14px;
+        }
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: var(--light-color);
+            font-weight: 600;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status.pending {
+            background-color: rgba(246, 194, 62, 0.2);
+            color: var(--warning-color);
+        }
+        .status.completed {
+            background-color: rgba(28, 200, 138, 0.2);
+            color: var(--success-color);
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>لوحة تحكم الموظف</h1>
+            <div class="user-info">
+                <div>
+                    <div>سارة أحمد</div>
+                    <small>موظف استقبال</small>
+                </div>
+                <img src="https://via.placeholder.com/40" alt="صورة الموظف">
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <div class="user-info" style="padding: 15px 0; border-bottom: 1px solid #eee; margin-bottom: 15px;">
+                    <img src="https://via.placeholder.com/60" alt="صورة الموظف" style="width: 60px; height: 60px;">
+                    <div style="margin-right: 10px;">
+                        <div style="font-weight: bold;">سارة أحمد</div>
+                        <small style="color: #777;">موظف استقبال</small>
+                    </div>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i>لوحة التحكم</a></li>
+                    <li><a href="employee-orders.html"><i class="fas fa-shopping-bag"></i>إدارة الطلبات</a></li>
+                    <li><a href="user account.html"><i class="fas fa-users"></i>العملاء</a></li>
+                    <li><a href="employee-profile.html"><i class="fas fa-user-cog"></i>الملف الشخصي</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i>تسجيل الخروج</a></li>
+                </ul>
+            </aside>
+            
+            <main class="main-content">
+                <section class="welcome-section">
+                    <h2>مرحباً بك، سارة!</h2>
+                    <p>آخر التحديثات والأنشطة في نظامك</p>
+                </section>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3>الطلبات الجديدة</h3>
+                        <div class="value">12</div>
+                        <div style="font-size: 12px; color: #777;">اليوم</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>طلبات معالجة</h3>
+                        <div class="value">8</div>
+                        <div style="font-size: 12px; color: #777;">اليوم</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>عملاء جدد</h3>
+                        <div class="value">5</div>
+                        <div style="font-size: 12px; color: #777;">هذا الأسبوع</div>
+                    </div>
+                </div>
+                
+                <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">آخر الطلبات</h3>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-1001</td>
+                                <td>أحمد محمد</td>
+                                <td>2023-10-05</td>
+                                <td>450 ر.س</td>
+                                <td><span class="status pending">قيد المعالجة</span></td>
+                                <td><button class="btn btn-primary">تفاصيل</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-1000</td>
+                                <td>نورة عبدالله</td>
+                                <td>2023-10-04</td>
+                                <td>1,200 ر.س</td>
+                                <td><span class="status completed">مكتمل</span></td>
+                                <td><button class="btn btn-primary">تفاصيل</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-999</td>
+                                <td>خالد سعيد</td>
+                                <td>2023-10-03</td>
+                                <td>890 ر.س</td>
+                                <td><span class="status completed">مكتمل</span></td>
+                                <td><button class="btn btn-primary">تفاصيل</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

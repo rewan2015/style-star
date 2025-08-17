@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث المتقدم - متجر إلكتروني</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-image: url('https://i.pinimg.com/originals/31/11/1d/31111d7cf8945f391c4b8cd79f8a3c8a.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #eee;
+            font-size: 18px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .price-range input {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            margin-left: 8px;
+        }
+        
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .search-btn {
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .reset-btn {
+            padding: 12px 30px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .results-section {
+            margin-top: 50px;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .results-count {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .sort-options select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 250px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-rating {
+            color: #FFC107;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .rating-count {
+            color: #666;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .view-btn, .add-to-cart {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .view-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .add-to-cart {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .comments-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .comments-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .comment {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .comment-user {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .view-comments {
+            color: #2196F3;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .pagination a {
+            padding: 10px 16px;
+            margin: 0 5px;
+            text-decoration: none;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .pagination a.active {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #4CAF50;
+        }
+        
+        .pagination a:hover:not(.active) {
+            background-color: #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                height: 300px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        /* Added styles for modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-overlay">
+            <h1>البحث المتقدم</h1>
+            <p>اكتشف أحدث صيحات الموضة والأزياء من خلال بحثنا المتقدم. تصفح آلاف المنتجات وابحث حسب الفئة والسعر والعلامة التجارية لتجد ما يناسب ذوقك</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <form class="search-form">
+            <div class="form-group">
+                <label for="keyword">كلمات البحث</label>
+                <input type="text" id="keyword" placeholder="ادخل كلمات البحث...">
+            </div>
+            
+            <div class="form-group">
+                <label for="category">التصنيف</label>
+                <select id="category">
+                    <option value="">كل التصنيفات</option>
+                    <option value="dresses">فساتين</option>
+                    <option value="pants">بناطيل</option>
+                    <option value="shoes">أحذية</option>
+                    <option value="accessories">إكسسوارات</option>
+                    <option value="blouses">بلوزات</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="brand">العلامة التجارية</label>
+                <select id="brand">
+                    <option value="">كل العلامات</option>
+                    <option value="shein">SHEIN</option>
+                    <option value="zara">ZARA</option>
+                    <option value="h&m">H&M</option>
+                    <option value="nike">Nike</option>
+                    <option value="adidas">Adidas</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="price-range">نطاق السعر</label>
+                <div class="price-range">
+                    <input type="number" id="min-price" placeholder="الحد الأدنى">
+                    <span>إلى</span>
+                    <input type="number" id="max-price" placeholder="الحد الأقصى">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>التقييم</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="rating-5" name="rating">
+                        <label for="rating-5">5 نجوم</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="rating-4" name="rating">
+                        <label for="rating-4">4 نجوم فأكثر</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="rating-3" name="rating">
+                        <label for="rating-3">3 نجوم فأكثر</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>خصائص أخرى</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="free-shipping" name="features">
+                        <label for="free-shipping">شحن مجاني</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="discount" name="features">
+                        <label for="discount">منتجات مخفضة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="in-stock" name="features">
+                        <label for="in-stock">متوفر في المخزن</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="search-btn">بحث</button>
+                <button type="reset" class="reset-btn">إعادة تعيين</button>
+            </div>
+        </form>
+        
+        <div class="results-section">
+            <div class="results-header">
+                <div class="results-count">تم العثور على 24 منتج</div>
+                <div class="sort-options">
+                    <select>
+                        <option value="default">ترتيب حسب: الافتراضي</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                        <option value="rating">الأعلى تقييماً</option>
+                        <option value="newest">الأحدث</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="product-grid">
+                <!-- فستان -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/30/e4/66/30e466c83eaea042bec14e00037830e8.jpg" alt="فستان أنيق">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">فستان أنيق بأكمام طويلة وتفاصيل زخرفية</h3>
+                        <div class="product-price">249 ر.س</div>
+                        <div class="product-rating">
+                            <span class="rating-count">(24)</span>
+                            ★★★★★
+                        </div>
+                        <div class="product-actions">
+                            <button class="view-btn" onclick="showProductDetails('فستان أنيق بأكمام طويلة وتفاصيل زخرفية', '249 ر.س', 'https://i.pinimg.com/originals/30/e4/66/30e466c83eaea042bec14e00037830e8.jpg')">عرض</button>
+                            <button class="add-to-cart" onclick="addToCart('فستان أنيق بأكمام طويلة وتفاصيل زخرفية')">إضافة للسلة</button>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-title">آراء العملاء</div>
+                            <div class="comment">
+                                <div class="comment-user">سارة أحمد</div>
+                                <div class="comment-text">الفستان رائع وجميل، يناسب جميع المناسبات</div>
+                            </div>
+                            <div class="comment">
+                                <div class="comment-user">نورا محمد</div>
+                                <div class="comment-text">القماش مريح واللون كما في الصورة</div>
+                            </div>
+                            <a class="view-comments">عرض جميع التعليقات (12)</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- حذاء -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/4f/c8/cd/4fc8cdbf74bf399fac6cac0178ab35ac.jpg" alt="حذاء نسائي">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">حذاء نسائي بكعب متوسط ومريح</h3>
+                        <div class="product-price">329 ر.س</div>
+                        <div class="product-rating">
+                            <span class="rating-count">(32)</span>
+                            ★★★★★
+                        </div>
+                        <div class="product-actions">
+                            <button class="view-btn" onclick="showProductDetails('حذاء نسائي بكعب متوسط ومريح', '329 ر.س', 'https://i.pinimg.com/originals/4f/c8/cd/4fc8cdbf74bf399fac6cac0178ab35ac.jpg')">عرض</button>
+                            <button class="add-to-cart" onclick="addToCart('حذاء نسائي بكعب متوسط ومريح')">إضافة للسلة</button>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-title">آراء العملاء</div>
+                            <div class="comment">
+                                <div class="comment-user">أميرة سعد</div>
+                                <div class="comment-text">الحذاء مريح جداً ويمكن ارتداؤه لساعات طويلة</div>
+                            </div>
+                            <div class="comment">
+                                <div class="comment-user">هديل وليد</div>
+                                <div class="comment-text">التصميم أنيق واللون جميل</div>
+                            </div>
+                            <a class="view-comments">عرض جميع التعليقات (15)</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- إكسسوار -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/59/55/0a/59550acb783010c6be896fd7cb64081e.jpg" alt="إكسسوارات نسائية">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">مجموعة إكسسوارات بوهيمية أنيقة</h3>
+                        <div class="product-price">179 ر.س</div>
+                        <div class="product-rating">
+                            <span class="rating-count">(18)</span>
+                            ★★★★☆
+                        </div>
+                        <div class="product-actions">
+                            <button class="view-btn" onclick="showProductDetails('مجموعة إكسسوارات بوهيمية أنيقة', '179 ر.س', 'https://i.pinimg.com/originals/59/55/0a/59550acb783010c6be896fd7cb64081e.jpg')">عرض</button>
+                            <button class="add-to-cart" onclick="addToCart('مجموعة إكسسوارات بوهيمية أنيقة')">إضافة للسلة</button>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-title">آراء العملاء</div>
+                            <div class="comment">
+                                <div class="comment-user">لمى خالد</div>
+                                <div class="comment-text">الإكسسوارات جميلة وتناسب جميع الإطلالات</div>
+                            </div>
+                            <a class="view-comments">عرض جميع التعليقات (8)</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- بنطلون -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/54/77/e9/5477e9de99b8ab3733fdbe73dda873e3.jpg" alt="بنطلون جينز">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">بنطلون جينز بقصة سكيني</h3>
+                        <div class="product-price">199 ر.س</div>
+                        <div class="product-rating">
+                            <span class="rating-count">(12)</span>
+                            ★★★★☆
+                        </div>
+                        <div class="product-actions">
+                            <button class="view-btn" onclick="showProductDetails('بنطلون جينز بقصة سكيني', '199 ر.س', 'https://i.pinimg.com/originals/54/77/e9/5477e9de99b8ab3733fdbe73dda873e3.jpg')">عرض</button>
+                            <button class="add-to-cart" onclick="addToCart('بنطلون جينز بقصة سكيني')">إضافة للسلة</button>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-title">آراء العملاء</div>
+                            <div class="comment">
+                                <div class="comment-user">ريماس علي</div>
+                                <div class="comment-text">القصة ممتازة والجودة جيدة</div>
+                            </div>
+                            <a class="view-comments">عرض جميع التعليقات (5)</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- بلوزة -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/originals/63/0f/61/630f610fad94b87349c590615896a117.jpg" alt="بلوزة أنيقة">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">بلوزة أنيقة برقبة V وتفاصيل ملفتة</h3>
+                        <div class="product-price">159 ر.س</div>
+                        <div class="product-rating">
+                            <span class="rating-count">(21)</span>
+                            ★★★★☆
+                        </div>
+                        <div class="product-actions">
+                            <button class="view-btn" onclick="showProductDetails('بلوزة أنيقة برقبة V وتفاصيل ملفتة', '159 ر.س', 'https://i.pinimg.com/originals/63/0f/61/630f610fad94b87349c590615896a117.jpg')">عرض</button>
+                            <button class="add-to-cart" onclick="addToCart('بلوزة أنيقة برقبة V وتفاصيل ملفتة')">إضافة للسلة</button>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-title">آراء العملاء</div>
+                            <div class="comment">
+                                <div class="comment-user">نادين كمال</div>
+                                <div class="comment-text">البلوزة مريحة وتناسب جميع المناسبات</div>
+                            </div>
+                            <a class="view-comments">عرض جميع التعليقات (9)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <a href="#">&laquo;</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">&raquo;</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalProductTitle"></h2>
+            <img id="modalProductImage" src="" alt="Product Image" style="max-width: 100%; height: 300px; object-fit: contain; margin: 15px 0;">
+            <p id="modalProductPrice" style="font-size: 20px; color: #4CAF50; font-weight: bold;"></p>
+            <button class="add-to-cart" onclick="addToCartFromModal()" style="padding: 10px 20px; margin-top: 15px;">إضافة للسلة</button>
+        </div>
+    </div>
+    
+    <script>
+        // Function to show product details in modal
+        function showProductDetails(title, price, imageUrl) {
+            document.getElementById('modalProductTitle').textContent = title;
+            document.getElementById('modalProductPrice').textContent = price;
+            document.getElementById('modalProductImage').src = imageUrl;
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        // Function to add product to cart
+        function addToCart(productName) {
+            alert('تمت إضافة "' + productName + '" إلى سلة التسوق');
+            // Here you can add actual cart functionality
+        }
+        
+        // Function to add product to cart from modal
+        function addToCartFromModal() {
+            const productName = document.getElementById('modalProductTitle').textContent;
+            addToCart(productName);
+            closeModal();
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

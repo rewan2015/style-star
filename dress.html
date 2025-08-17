@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فساتين أنيقة - متجرنا</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f3f3;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8b0000;
+        }
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .add-to-cart {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .add-to-cart:hover {
+            background-color: #a52a2a;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+        }
+        .offer-banner {
+            background-color: #8b0000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        .offer-product {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .offer-image {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>فساتين أنيقة لكل المناسبات</h1>
+        <p>اختر فستانك المفضل من أحدث تشكيلتنا</p>
+    </div>
+
+    <div class="offer-banner">
+        <h2>عرض خاص!</h2>
+        <p>احصل على خصم 20% على فستان السهرة الرائع اليوم فقط</p>
+        <div class="offer-product">
+            <img src="https://i.pinimg.com/originals/93/9f/99/939f9997d27730f37f3cfc4aba17dc2b.jpg" alt="فستان سهرة رائع" class="offer-image">
+            <div>
+                <h3>فستان سهرة رائع</h3>
+                <p>السعر الأصلي: 499 جنيه</p>
+                <p><strong>السعر بعد الخصم: 399 جنيه</strong></p>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-container">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/0d/c8/11/0dc81103141f53647cdfa3ab5ca8f5e0.jpg" alt="فستان بني" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان بني</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/b7/3c/cf/b73ccf70300379633f5cd3c19bdeffed.webp" alt="فستان سهره كاشمير" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان سهره كاشمير</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/90/af/56/90af560d1c4a4d9186b854098b257467.jpg" alt="فستان ابيض انيق" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان ابيض انيق</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/3a/ff/6b/3aff6b9fa4bc90778a972883845be03f.jpg" alt="فستان نبيتي" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان نبيتي</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/0b/0c/6a/0b0c6aec2c13c85abaa1034b60dbd1dd.jpg" alt="فستان احمر" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان احمر</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/be/bb/6a/bebb6a8860c2d8462b1f9f71e0001b51.jpg" alt="فستان اسود" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان اسود</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/a5/33/bd/a533bd21d459b7da9363138625cbc473.jpg" alt="فستان بسيط" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان بسيط</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/69/7d/f1/697df1c509017f1b836d67eecc320ee8.jpg" alt="فستان موف" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان موف</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/99/a7/e5/99a7e5c5d3e720b58169a74b588e43d1.jpg" alt="فستان زيتي" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان زيتي</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/93/9f/99/939f9997d27730f37f3cfc4aba17dc2b.jpg" alt="فستان سهرة رائع" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان سهرة رائع</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 11 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/0c/ba/22/0cba224e232c446a9595ac0760aaa771.jpg" alt="فستان باكمام واسعه" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان باكمام واسعه</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 12 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/d7/b9/aa/d7b9aa5f96d7ba27630c75f407aed33c.jpg" alt="فستان ابيض في اسود" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان ابيض في اسود</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 13 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/46/10/c5/4610c5973a16e6709f8c4c73418943eb.jpg" alt="فستان باربي" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان باربي</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+
+        <!-- Product 14 -->
+        <div class="product-card">
+            <img src="https://i.pinimg.com/originals/5c/91/a5/5c91a5afcdce5abbd65e4e1861632134.jpg" alt="فستان احمر باكمام واسعه" class="product-image">
+            <div class="product-info">
+                <div class="product-title">فستان احمر باكمام واسعه</div>
+                <button class="add-to-cart">أضف إلى السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        تمت الإضافة إلى السلة بنجاح!
+    </div>
+
+    <script>
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const notification = document.getElementById('notification');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Show notification
+                notification.style.display = 'block';
+                
+                // Hide notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

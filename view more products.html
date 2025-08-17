@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ستار ستايل - تشكيلة موضة أنيقة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #444;
+        }
+        .product-price {
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #ff5252;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            color: #555;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .category-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ستار ستايل</h1>
+            <p class="subtitle">تشكيلة موضة أنيقة لعام 2023</p>
+        </header>
+
+        <h2 class="category-title">فساتين سهرة</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/2f/db/53/2fdb53611029e597e172c835ae3ac7f8.jpg" alt="دريس سهرة">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">دريس سهرة أنيق</h3>
+                    <p class="product-price">249 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/4b/23/e0/4b23e0dda287c9a8d00636a0f6c50c3f.jpg" alt="دريس أحمر شيك">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">دريس أحمر شيك</h3>
+                    <p class="product-price">279 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/9f/bd/91/9fbd910b387b8e8daeae384c3e32b0c0.png" alt="دريس أنيق">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">دريس أنيق للمناسبات</h3>
+                    <p class="product-price">299 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title">بلوزات وتوبات</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/8b/a4/28/8ba4283b9c7712aaaab3612abc5f0a77.jpg" alt="بلوزة أنيقة">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بلوزة أنيقة</h3>
+                    <p class="product-price">149 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/e2/9f/86/e29f86564041ec2e476bded1132ec039.jpg" alt="بلوزة بيضاء">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بلوزة بيضاء كلاسيكية</h3>
+                    <p class="product-price">129 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/96/9b/93/969b939280a6ef1fee231781eb7fc372.jpg" alt="بلوزة زيتي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بلوزة زيتي مريحة</h3>
+                    <p class="product-price">139 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title">بناطيل وجينز</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/fb/55/4f/fb554f2b5162911269de0b5c785c4d22.png" alt="بنطلون جينز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون جينز كلاسيكي</h3>
+                    <p class="product-price">199 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/b7/d6/5e/b7d65e0d0ba7e2ae72e95d594732ea89.jpg" alt="بنطلون وايد ليج">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون وايد ليج مريح</h3>
+                    <p class="product-price">179 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/c6/ea/cc/c6eacc07367a06860307be172772f046.png" alt="جينز به أسود">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">جينز به أسود</h3>
+                    <p class="product-price">219 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title">إكسسوارات</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/f0/33/e2/f033e2fd94f9c43d853f71c0280ee035.jpg" alt="مجموعة اكسسوارات">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">مجموعة اكسسوارات أنيقة</h3>
+                    <p class="product-price">99 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/cb/db/6c/cbdb6c074ed7a29ff7be3574c48ff98c.jpg" alt="كوليه أنيق">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوليه أنيق</h3>
+                    <p class="product-price">59 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/66/32/28/6632284e145c39791164fff9978bb1af.jpg" alt="اكسسوار انيق">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">اكسسوار أنيق</h3>
+                    <p class="product-price">79 ر.س</p>
+                    <a href="cart.html" class="btn">أضف إلى السلة</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h3>تابعونا على وسائل التواصل</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+            </div>
+            <p>جميع الحقوق محفوظة &copy; ستار ستايل 2023</p>
+        </footer>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

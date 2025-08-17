@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استايل استور - إتمام الطلب</title>
+    <style>
+        :root {
+            --primary: #6a11cb;  /* لون بنفسجي جذاب (تم التعديل) */
+            --secondary: #2575fc; /* لون أزرق مميز (تم التعديل) */
+            --light: #f8f9fa;    /* (بقي كما هو) */
+            --dark: #1a1a2e;     /* أزرق غامق أنيق (تم التعديل) */
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .checkout-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .checkout-form {
+            flex: 2;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .order-summary {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .progress-bar {
+            display: flex;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .progress-step {
+            flex: 1;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--dark);
+            font-weight: bold;
+        }
+        
+        .progress-step.active {
+            color: var(--primary);
+        }
+        
+        .progress-step.completed {
+            color: var(--primary);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: rgba(106, 17, 203, 0.1); /* متوافق مع --primary الجديد */
+        }
+        
+        .payment-method img {
+            width: 50px;
+            margin-left: 15px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-next {
+            float: left;
+        }
+        
+        .btn-prev {
+            background-color: white;
+            color: var(--dark);
+            border: 1px solid #ddd;
+            margin-left: 10px;
+        }
+        
+        .order-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .trust-badge {
+            text-align: center;
+            margin: 10px;
+        }
+        
+        .trust-badge img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-container {
+                flex-direction: column;
+            }
+            
+            .order-summary {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <div class="progress-bar">
+                <div class="progress-step active" id="step1">1. معلومات الشحن</div>
+                <div class="progress-step" id="step2">2. طريقة الدفع</div>
+                <div class="progress-step" id="step3">3. تأكيد الطلب</div>
+            </div>
+            
+            <!-- معلومات الشحن -->
+            <div class="form-section active" id="shipping-section">
+                <h2>معلومات الشحن</h2>
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">العنوان التفصيلي</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">المدينة</label>
+                    <select id="city" required>
+                        <option value="">اختر المدينة</option>
+                        <option value="cairo">القاهرة</option>
+                        <option value="alex">الإسكندرية</option>
+                        <option value="giza">الجيزة</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-next" onclick="nextStep('shipping-section', 'payment-section', 'step1', 'step2')">التالي</button>
+            </div>
+            
+            <!-- طريقة الدفع -->
+            <div class="form-section" id="payment-section">
+                <h2>طريقة الدفع</h2>
+                
+                <div class="payment-method" onclick="selectPayment('cod')">
+                    <input type="radio" name="payment" id="cod" value="cod" style="display: none;">
+                    <img src="cod-icon.png" alt="الدفع عند الاستلام">
+                    <div>
+                        <h3>الدفع عند الاستلام</h3>
+                        <p>ادفع عند استلام الطلب في عنوانك</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method" onclick="selectPayment('instapay')">
+                    <input type="radio" name="payment" id="instapay" value="instapay" style="display: none;">
+                    <img src="instapay-icon.png" alt="انستاباي">
+                    <div>
+                        <h3>انستاباي</h3>
+                        <p>دفع إلكتروني آمن عبر بطاقاتك</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method" onclick="selectPayment('paypal')">
+                    <input type="radio" name="payment" id="paypal" value="paypal" style="display: none;">
+                    <img src="paypal-icon.png" alt="باي بال">
+                    <div>
+                        <h3>باي بال</h3>
+                        <p>دفع دولي آمن عبر باي بال</p>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="card-details" style="display: none;">
+                    <label for="card-number">رقم البطاقة</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 15px;">
+                        <div style="flex: 1;">
+                            <label for="expiry">تاريخ الانتهاء</label>
+                            <input type="text" id="expiry" placeholder="MM/YY">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-prev" onclick="prevStep('payment-section', 'shipping-section', 'step2', 'step1')">السابق</button>
+                <button class="btn btn-next" onclick="nextStep('payment-section', 'confirm-section', 'step2', 'step3')">التالي</button>
+            </div>
+            
+            <!-- تأكيد الطلب -->
+            <div class="form-section" id="confirm-section">
+                <h2>تأكيد الطلب</h2>
+                <div class="form-group">
+                    <h3>معلومات الشحن</h3>
+                    <p id="confirm-name"></p>
+                    <p id="confirm-email"></p>
+                    <p id="confirm-phone"></p>
+                    <p id="confirm-address"></p>
+                    <p id="confirm-city"></p>
+                </div>
+                
+                <div class="form-group">
+                    <h3>طريقة الدفع</h3>
+                    <p id="confirm-payment"></p>
+                </div>
+                
+                <div class="form-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">أوافق على الشروط والأحكام</label>
+                </div>
+                
+                <button class="btn btn-prev" onclick="prevStep('confirm-section', 'payment-section', 'step3', 'step2')">السابق</button>
+                <button class="btn" onclick="submitOrder()" style="background-color: #4CAF50;">تأكيد الطلب</button>
+            </div>
+        </div>
+        
+        <div class="order-summary">
+            <h2>ملخص الطلب</h2>
+            
+            <div class="order-item">
+                <img src="product1.jpg" alt="منتج 1">
+                <div>
+                    <h4>تيشيرت بسيط </h4>
+                    <p>1 × 200 ج.م</p>
+                </div>
+            </div>
+            
+            <div class="order-item">
+                <img src="product2.jpg" alt="منتج 2">
+                <div>
+                    <h4>جينز أزرق</h4>
+                    <p>1 × 300 ج.م</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>الإجمالي:</span>
+                    <span>500 ج.م</span>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>الشحن:</span>
+                    <span id="shipping-cost">50 ج.م</span>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+                    <span>المجموع النهائي:</span>
+                    <span id="total-cost">550 ج.م</span>
+                </div>
+            </div>
+            
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <img src="secure-icon.png" alt="آمن">
+                    <p>دفع آمن</p>
+                </div>
+                
+                <div class="trust-badge">
+                    <img src="return-icon.png" alt="إرجاع">
+                    <p>إرجاع مجاني</p>
+                </div>
+                
+                <div class="trust-badge">
+                    <img src="support-icon.png" alt="دعم">
+                    <p>دعم 24/7</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // التنقل بين الخطوات
+        function nextStep(currentSection, nextSection, currentStep, nextStep) {
+            document.getElementById(currentSection).classList.remove('active');
+            document.getElementById(nextSection).classList.add('active');
+            
+            document.getElementById(currentStep).classList.remove('active');
+            document.getElementById(currentStep).classList.add('completed');
+            document.getElementById(nextStep).classList.add('active');
+            
+            // إذا كانت الخطوة التالية هي تأكيد الطلب، قم بملء بيانات التأكيد
+            if (nextSection === 'confirm-section') {
+                updateConfirmDetails();
+            }
+        }
+        
+        function prevStep(currentSection, prevSection, currentStep, prevStep) {
+            document.getElementById(currentSection).classList.remove('active');
+            document.getElementById(prevSection).classList.add('active');
+            
+            document.getElementById(currentStep).classList.remove('active');
+            document.getElementById(prevStep).classList.add('active');
+            document.getElementById(prevStep).classList.remove('completed');
+        }
+        
+        // اختيار طريقة الدفع
+        function selectPayment(method) {
+            // إزالة التحديد من جميع الطرق
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(method => {
+                method.classList.remove('selected');
+            });
+            
+            // تحديد الطريقة المختارة
+            document.getElementById(method).parentElement.classList.add('selected');
+            document.getElementById(method).checked = true;
+            
+            // إظهار تفاصيل البطاقة إذا كانت الطريقة إلكترونية
+            if (method === 'instapay' || method === 'paypal') {
+                document.getElementById('card-details').style.display = 'block';
+            } else {
+                document.getElementById('card-details').style.display = 'none';
+            }
+        }
+        
+        // تحديث بيانات التأكيد
+        function updateConfirmDetails() {
+            document.getElementById('confirm-name').textContent = document.getElementById('name').value;
+            document.getElementById('confirm-email').textContent = document.getElementById('email').value;
+            document.getElementById('confirm-phone').textContent = document.getElementById('phone').value;
+            document.getElementById('confirm-address').textContent = document.getElementById('address').value;
+            document.getElementById('confirm-city').textContent = document.getElementById('city').options[document.getElementById('city').selectedIndex].text;
+            
+            const selectedPayment = document.querySelector('input[name="payment"]:checked');
+            if (selectedPayment) {
+                if (selectedPayment.value === 'cod') {
+                    document.getElementById('confirm-payment').textContent = 'الدفع عند الاستلام';
+                } else if (selectedPayment.value === 'instapay') {
+                    document.getElementById('confirm-payment').textContent = 'انستاباي';
+                } else if (selectedPayment.value === 'paypal') {
+                    document.getElementById('confirm-payment').textContent = 'باي بال';
+                }
+            }
+        }
+        
+        // إرسال الطلب
+        function submitOrder() {
+            if (!document.getElementById('terms').checked) {
+                alert('يجب الموافقة على الشروط والأحكام');
+                return;
+            }
+            
+            // هنا يمكنك إضافة كود إرسال الطلب إلى الخادم
+            alert('تم تأكيد طلبك بنجاح! شكراً لشرائك من استايل استور');
+            // window.location.href = 'thank-you.html';
+        }
+        
+        // تحديث تكلفة الشحن بناءً على المدينة
+        document.getElementById('city').addEventListener('change', function() {
+            const city = this.value;
+            const shippingCost = document.getElementById('shipping-cost');
+            const totalCost = document.getElementById('total-cost');
+            
+            if (city === 'cairo') {
+                shippingCost.textContent = '30 ج.م';
+                totalCost.textContent = '530 ج.م';
+            } else if (city === 'alex' || city === 'giza') {
+                shippingCost.textContent = '50 ج.م';
+                totalCost.textContent = '550 ج.م';
+            } else {
+                shippingCost.textContent = '80 ج.م';
+                totalCost.textContent = '580 ج.م';
+            }
+        });
+    </script>
+</body>
+</html>

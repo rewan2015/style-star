@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - Style Star</title>
+    <style>
+        :root {
+            --primary-color: #8E2DE2;
+            --secondary-color: #f8f9fc;
+            --success-color: #00e676;
+            --danger-color: #ff5252;
+            --warning-color: #ffd600;
+            --dark-color: #1a1a2e;
+            --gradient: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            color: #333;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://i.pinimg.com/originals/a8/79/cf/a879cf8cf2cfa0f1de8d8cec184c022e.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0.85;
+            z-index: 0;
+        }
+        
+        .register-container {
+            width: 90%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            min-height: 600px;
+            position: relative;
+            z-index: 1;
+            margin: 20px;
+            padding: 50px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-img {
+            height: 80px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 0 2px 3px rgba(0,0,0,0.1);
+            margin-bottom: 5px;
+        }
+        
+        .logo-slogan {
+            color: var(--dark-color);
+            font-size: 15px;
+            opacity: 0.8;
+        }
+        
+        .register-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--dark-color);
+        }
+        
+        .register-subtitle {
+            color: var(--dark-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 15px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark-color);
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #fafafa;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(142, 45, 226, 0.15);
+            background-color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+            color: #4A00E0;
+        }
+        
+        /* أنماط قسم اختيار الدور */
+        .role-selection {
+            margin-bottom: 25px;
+        }
+        
+        .role-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .role-option {
+            text-align: center;
+        }
+        
+        .role-option input[type="radio"] {
+            display: none;
+        }
+        
+        .role-option label {
+            display: block;
+            padding: 16px 10px;
+            background-color: var(--secondary-color);
+            border: 2px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            height: 100%;
+        }
+        
+        .role-option input[type="radio"]:checked + label {
+            border-color: var(--primary-color);
+            background-color: rgba(142, 45, 226, 0.1);
+            color: var(--primary-color);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.1);
+        }
+        
+        .role-icon {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        /* أنماط التحقق من الصحة */
+        .shake {
+            animation: shake 0.5s;
+            border-color: var(--danger-color) !important;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .error-message {
+            color: var(--danger-color);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+        
+        .form-group.error .form-control {
+            border-color: var(--danger-color);
+        }
+        
+        .password-strength {
+            height: 4px;
+            background-color: #eee;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--danger-color);
+            transition: all 0.3s;
+        }
+        
+        .password-strength.weak .password-strength-bar {
+            width: 30%;
+            background-color: var(--danger-color);
+        }
+        
+        .password-strength.medium .password-strength-bar {
+            width: 60%;
+            background-color: var(--warning-color);
+        }
+        
+        .password-strength.strong .password-strength-bar {
+            width: 100%;
+            background-color: var(--success-color);
+        }
+        
+        .password-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-group.active .password-hint {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px;
+            }
+            
+            .logo-img {
+                height: 70px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .register-title {
+                font-size: 24px;
+            }
+            
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 20px;
+            }
+            
+            .form-control, .btn {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <img src="https://via.placeholder.com/200x80/8E2DE2/FFFFFF?text=Style+Star" alt="Style Star" class="logo-img">
+            <div class="logo-text">Style Star</div>
+            <div class="logo-slogan">نظام الإدارة الاحترافي</div>
+        </div>
+        
+        <h1 class="register-title">إنشاء حساب جديد</h1>
+        <p class="register-subtitle">املأ النموذج التالي لإنشاء حساب جديد في نظامنا</p>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullname">الاسم الكامل</label>
+                <input type="text" id="fullname" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                <div class="error-message">الاسم الكامل مطلوب</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+                <div class="error-message">البريد الإلكتروني غير صحيح</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم هاتفك">
+            </div>
+            
+            <div class="role-selection">
+                <label>نوع الحساب:</label>
+                <div class="role-options">
+                    <div class="role-option">
+                        <input type="radio" id="customer-role" name="role" value="customer" checked>
+                        <label for="customer-role">
+                            <div class="role-icon"><i class="fas fa-user"></i></div>
+                            <div>عميل</div>
+                        </label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" id="employee-role" name="role" value="employee">
+                        <label for="employee-role">
+                            <div class="role-icon"><i class="fas fa-user-tie"></i></div>
+                            <div>موظف</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group" id="branchGroup" style="display: none;">
+                <label for="branch">الفرع التابع له</label>
+                <select id="branch" class="form-control">
+                    <option value="">اختر الفرع</option>
+                    <option value="riyadh">فرع الرياض</option>
+                    <option value="jeddah">فرع جدة</option>
+                    <option value="dammam">فرع الدمام</option>
+                </select>
+                <div class="error-message">الفرع مطلوب للموظفين</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" class="form-control" placeholder="اختر اسم مستخدم" required>
+                <div class="error-message">اسم المستخدم مطلوب</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" class="form-control" placeholder="أنشئ كلمة مرور قوية" required>
+                <div class="password-strength">
+                    <div class="password-strength-bar"></div>
+                </div>
+                <div class="password-hint">
+                    يجب أن تحتوي كلمة المرور على الأقل على:
+                    <ul style="margin-top: 5px; padding-right: 15px;">
+                        <li>8 أحرف على الأقل</li>
+                        <li>حرف كبير واحد على الأقل</li>
+                        <li>رقم واحد على الأقل</li>
+                        <li>رمز خاص واحد على الأقل (!@#$%^&*)</li>
+                    </ul>
+                </div>
+                <div class="error-message">كلمة المرور ضعيفة</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="أعد إدخال كلمة المرور" required>
+                <div class="error-message">كلمة المرور غير متطابقة</div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">إنشاء حساب</span>
+                    <i class="fas fa-user-plus" style="margin-right: 8px;"></i>
+                </button>
+                <div class="login-link">
+                    لديك حساب بالفعل؟ <a href="multi-role login.html"><i class="fas fa-sign-in-alt" style="margin-left: 5px;"></i> تسجيل الدخول</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // إعادة تعيين رسائل الخطأ
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            
+            let isValid = true;
+            
+            // التحقق من الحقول الأساسية
+            const requiredFields = ['fullname', 'email', 'username', 'password', 'confirmPassword'];
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.parentElement.classList.add('error');
+                    isValid = false;
+                }
+            });
+            
+            // التحقق من صحة البريد الإلكتروني
+            const email = document.getElementById('email').value.trim();
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('email').parentElement.classList.add('error');
+                isValid = false;
+            }
+            
+            // التحقق من قوة كلمة المرور
+            const password = document.getElementById('password').value;
+            const passwordStrength = checkPasswordStrength(password);
+            if (passwordStrength === 'weak') {
+                document.getElementById('password').parentElement.classList.add('error');
+                isValid = false;
+            }
+            
+            // التحقق من تطابق كلمة المرور
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPassword').parentElement.classList.add('error');
+                isValid = false;
+            }
+            
+            // التحقق من الفرع للموظفين
+            const role = document.querySelector('input[name="role"]:checked').value;
+            if (role === 'employee' && !document.getElementById('branch').value) {
+                document.getElementById('branchGroup').classList.add('error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                // اهتزاز الحقول عند الخطأ
+                document.querySelectorAll('.form-group.error .form-control').forEach(input => {
+                    input.classList.add('shake');
+                    setTimeout(() => {
+                        input.classList.remove('shake');
+                    }, 500);
+                });
+                return;
+            }
+            
+            // عرض رسالة تحميل
+            const btn = document.querySelector('.btn-primary');
+            const btnText = btn.querySelector('.btn-text');
+            const originalText = btnText.textContent;
+            btnText.textContent = 'جاري إنشاء الحساب...';
+            btn.disabled = true;
+            
+            // محاكاة اتصال بالخادم
+            setTimeout(function() {
+                // هنا يمكنك إضافة كود إرسال البيانات إلى الخادم
+                
+                // عرض رسالة نجاح
+                alert('تم إنشاء الحساب بنجاح! سيتم تحويلك إلى صفحة تسجيل الدخول');
+                
+                // التحويل إلى صفحة تسجيل الدخول بعد 2 ثانية
+                setTimeout(function() {
+                    window.location.href = 'multi-role login.html';
+                }, 2000);
+                
+            }, 1500);
+        });
+        
+        // التحقق من قوة كلمة المرور
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            // طول كلمة المرور
+            if (password.length >= 8) strength++;
+            
+            // تحتوي على حرف كبير
+            if (/[A-Z]/.test(password)) strength++;
+            
+            // تحتوي على رقم
+            if (/[0-9]/.test(password)) strength++;
+            
+            // تحتوي على رمز خاص
+            if (/[!@#$%^&*]/.test(password)) strength++;
+            
+            // تحديث شريط القوة
+            const strengthBar = document.querySelector('.password-strength-bar');
+            const strengthContainer = document.querySelector('.password-strength');
+            
+            strengthContainer.className = 'password-strength';
+            strengthBar.style.width = '0%';
+            
+            if (password.length === 0) {
+                return 'empty';
+            }
+            
+            if (strength <= 2) {
+                strengthContainer.classList.add('weak');
+                strengthBar.style.width = '30%';
+                return 'weak';
+            } else if (strength === 3) {
+                strengthContainer.classList.add('medium');
+                strengthBar.style.width = '60%';
+                return 'medium';
+            } else {
+                strengthContainer.classList.add('strong');
+                strengthBar.style.width = '100%';
+                return 'strong';
+            }
+        }
+        
+        // عرض تلميحات كلمة المرور عند التركيز
+        document.getElementById('password').addEventListener('focus', function() {
+            this.parentElement.classList.add('active');
+        });
+        
+        document.getElementById('password').addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('active');
+            }
+        });
+        
+        // تحديث قوة كلمة المرور أثناء الكتابة
+        document.getElementById('password').addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+        
+        // إظهار/إخفاء قسم الفرع عند تغيير الدور
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const branchGroup = document.getElementById('branchGroup');
+                if (this.value === 'employee') {
+                    branchGroup.style.display = 'block';
+                } else {
+                    branchGroup.style.display = 'none';
+                    document.getElementById('branch').value = '';
+                }
+            });
+        });
+        
+        // التركيز على حقل الاسم عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.getElementById('fullname').focus();
+        });
+    </script>
+</body>
+</html>

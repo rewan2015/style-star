@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الفروع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 250px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .status-active {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .status-inactive {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 5px;
+        }
+        
+        .pagination a {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .pagination a.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 5px;
+            width: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-actions {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .actions {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                margin-bottom: 10px;
+            }
+            
+            .modal-content {
+                width: 90%;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>إدارة الفروع</h1>
+        </header>
+        
+        <div class="actions">
+            <div class="search-box">
+                <input type="text" placeholder="ابحث عن فرع...">
+                <button class="btn btn-primary">بحث</button>
+            </div>
+            <button class="btn btn-success" onclick="openAddModal()">إضافة فرع جديد</button>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>اسم الفرع</th>
+                    <th>المدينة</th>
+                    <th>العنوان</th>
+                    <th>رقم الهاتف</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>الفرع الرئيسي</td>
+                    <td>الرياض</td>
+                    <td>حي المروج، شارع الملك فهد</td>
+                    <td>0112345678</td>
+                    <td class="status-active">نشط</td>
+                    <td>
+                        <button class="btn btn-primary">تعديل</button>
+                        <button class="btn btn-danger">حذف</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>فرع جدة</td>
+                    <td>جدة</td>
+                    <td>حي الصفا، شارع الأمير سلطان</td>
+                    <td>0123456789</td>
+                    <td class="status-active">نشط</td>
+                    <td>
+                        <button class="btn btn-primary">تعديل</button>
+                        <button class="btn btn-danger">حذف</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>فرع الدمام</td>
+                    <td>الدمام</td>
+                    <td>حي النخيل، شارع الملك عبدالله</td>
+                    <td>0134567890</td>
+                    <td class="status-inactive">غير نشط</td>
+                    <td>
+                        <button class="btn btn-primary">تعديل</button>
+                        <button class="btn btn-danger">حذف</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="pagination">
+            <a href="#">&laquo;</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">&raquo;</a>
+        </div>
+    </div>
+    
+    <!-- Modal for Add/Edit Branch -->
+    <div id="branchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">إضافة فرع جديد</h2>
+            <form>
+                <div class="form-group">
+                    <label for="branchName">اسم الفرع</label>
+                    <input type="text" id="branchName" required>
+                </div>
+                <div class="form-group">
+                    <label for="branchCity">المدينة</label>
+                    <input type="text" id="branchCity" required>
+                </div>
+                <div class="form-group">
+                    <label for="branchAddress">العنوان</label>
+                    <textarea id="branchAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="branchPhone">رقم الهاتف</label>
+                    <input type="tel" id="branchPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="branchManager">مدير الفرع</label>
+                    <input type="text" id="branchManager">
+                </div>
+                <div class="form-group">
+                    <label for="branchStatus">حالة الفرع</label>
+                    <select id="branchStatus">
+                        <option value="active">نشط</option>
+                        <option value="inactive">غير نشط</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Modal functions
+        function openAddModal() {
+            document.getElementById('modalTitle').innerText = 'إضافة فرع جديد';
+            document.getElementById('branchModal').style.display = 'block';
+        }
+        
+        function openEditModal() {
+            document.getElementById('modalTitle').innerText = 'تعديل بيانات الفرع';
+            document.getElementById('branchModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('branchModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('branchModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

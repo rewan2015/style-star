@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابي - متجر إلكتروني</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #42C0FB;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --info: #17A2B8;
+            --light: #F8F9FA;
+            --dark: #343A40;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .account-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        
+        .account-sidebar {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .account-sidebar h3 {
+            color: var(--primary);
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            margin-top: 0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .account-content {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+        
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .account-header h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .section-title {
+            color: var(--dark);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a52e0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .address-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .address-card.default {
+            border: 2px solid var(--primary);
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+        
+        .address-card h4 {
+            margin-top: 0;
+            color: var(--dark);
+        }
+        
+        .address-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .address-actions .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #ddd;
+            color: var(--dark);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light);
+        }
+        
+        .default-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .account-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .account-sidebar {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="account-container">
+        <!-- القائمة الجانبية المعدلة -->
+        <div class="account-sidebar">
+            <h3>حسابي</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fas fa-user"></i> معلومات الحساب</a></li>
+                <li><a href="#"><i class="fas fa-lock"></i> تغيير كلمة المرور</a></li>
+                <li><a href="#"><i class="fas fa-map-marker-alt"></i> العناوين</a></li>
+                <li><a href="client requests.html"><i class="fas fa-shopping-bag"></i> طلباتي</a></li>
+                <li><a href="timeline tracking.html"><i class="fas fa-truck"></i> تتبع الطلب</a></li>
+                <li><a href="checkout.html"><i class="fas fa-cash-register"></i> الدفع</a></li>
+                <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+        </div>
+        
+        <!-- محتوى الصفحة -->
+        <div class="account-content">
+            <!-- قسم معلومات الحساب -->
+            <div class="account-header">
+                <h2><i class="fas fa-user"></i> معلومات الحساب</h2>
+            </div>
+            
+            <form id="accountForm">
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" class="form-control" value="أحمد محمد">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" value="ahmed@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الجوال</label>
+                    <input type="tel" id="phone" class="form-control" value="+966501234567">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+            </form>
+            
+            <!-- قسم تغيير كلمة المرور -->
+            <h3 class="section-title"><i class="fas fa-lock"></i> تغيير كلمة المرور</h3>
+            
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">كلمة المرور الحالية</label>
+                    <input type="password" id="currentPassword" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassword" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" class="form-control">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">تغيير كلمة المرور</button>
+            </form>
+            
+            <!-- قسم إدارة العناوين -->
+            <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> العناوين</h3>
+            
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> إضافة عنوان جديد</button>
+            
+            <div class="address-grid">
+                <!-- عنوان افتراضي -->
+                <div class="address-card default">
+                    <span class="default-badge">افتراضي</span>
+                    <h4>المنزل</h4>
+                    <p>حي النخيل، شارع الملك فهد</p>
+                    <p>الرياض 12345</p>
+                    <p>المملكة العربية السعودية</p>
+                    <p>رقم الجوال: +966501234567</p>
+                    
+                    <div class="address-actions">
+                        <button class="btn btn-outline">تعديل</button>
+                        <button class="btn btn-outline">حذف</button>
+                    </div>
+                </div>
+                
+                <!-- عنوان آخر -->
+                <div class="address-card">
+                    <h4>العمل</h4>
+                    <p>حي العليا، شارع العروبة</p>
+                    <p>الرياض 67890</p>
+                    <p>المملكة العربية السعودية</p>
+                    <p>رقم الجوال: +966501234567</p>
+                    
+                    <div class="address-actions">
+                        <button class="btn btn-outline">تعديل</button>
+                        <button class="btn btn-outline">تعيين كافتراضي</button>
+                        <button class="btn btn-outline">حذف</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // يمكن إضافة JavaScript هنا للتحكم في النماذج والعناصر التفاعلية
+        document.getElementById('accountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم حفظ التغييرات بنجاح!');
+        });
+        
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم تغيير كلمة المرور بنجاح!');
+        });
+    </script>
+</body>
+</html>

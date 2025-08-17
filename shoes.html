@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفح الشوزات - متجر إلكتروني</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-image: url('https://i.pinimg.com/originals/31/11/1d/31111d7cf8945f391c4b8cd79f8a3c8a.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #eee;
+            font-size: 18px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 250px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .view-btn, .add-to-cart {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .view-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .add-to-cart {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .header {
+                height: 250px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-overlay">
+            <h1>أحذية و شوزات نسائية</h1>
+            <p>اكتشف أحدث صيحات الأحذية والجزم النسائية من مجموعتنا المميزة</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="product-grid">
+            <!-- صندل روز -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/bf/5d/1b/bf5d1b5a3cbcdb3f30701986662795f0.jpg" alt="صندل روز">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">صندل روز أنيق بكعب متوسط</h3>
+                    <div class="product-price">279 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('صندل روز أنيق بكعب متوسط', '279 ر.س', 'https://i.pinimg.com/originals/bf/5d/1b/bf5d1b5a3cbcdb3f30701986662795f0.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('صندل روز أنيق بكعب متوسط')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوتشي بيبي بلو -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/5e/ec/2c/5eec2cc15339e007cf61abf67d30e553.jpg" alt="كوتشي بيبي بلو">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوتشي بيبي بلو مريح</h3>
+                    <div class="product-price">229 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوتشي بيبي بلو مريح', '229 ر.س', 'https://i.pinimg.com/originals/5e/ec/2c/5eec2cc15339e007cf61abf67d30e553.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوتشي بيبي بلو مريح')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- هيلز بيج -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/98/cd/17/98cd17d589dac1d1b4183dae4478b74a.jpg" alt="هيلز بيج">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">هيلز بيج كلاسيكي بكعب عالي</h3>
+                    <div class="product-price">349 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('هيلز بيج كلاسيكي بكعب عالي', '349 ر.س', 'https://i.pinimg.com/originals/98/cd/17/98cd17d589dac1d1b4183dae4478b74a.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('هيلز بيج كلاسيكي بكعب عالي')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوتشي انيق -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/f5/14/0a/f5140a170a3c1c998ad57d7780f8f75d.jpg" alt="كوتشي انيق">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوتشي أنيق للنساء</h3>
+                    <div class="product-price">199 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوتشي أنيق للنساء', '199 ر.س', 'https://i.pinimg.com/originals/f5/14/0a/f5140a170a3c1c998ad57d7780f8f75d.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوتشي أنيق للنساء')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- هيلز اسود -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/cc/03/d3/cc03d3680b7e1bbb7d91168b90ceb545.jpg" alt="هيلز اسود">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">هيلز أسود كلاسيكي</h3>
+                    <div class="product-price">329 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('هيلز أسود كلاسيكي', '329 ر.س', 'https://i.pinimg.com/originals/cc/03/d3/cc03d3680b7e1bbb7d91168b90ceb545.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('هيلز أسود كلاسيكي')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سمبا اسود -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/fc/fe/85/fcfe85a9b3aa1cb2e757eccc4cc77b4d.jpg" alt="سمبا اسود">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سمبا أسود رياضي</h3>
+                    <div class="product-price">259 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('سمبا أسود رياضي', '259 ر.س', 'https://i.pinimg.com/originals/fc/fe/85/fcfe85a9b3aa1cb2e757eccc4cc77b4d.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('سمبا أسود رياضي')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوتشي ابيض -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/dc/50/11/dc50113e59c4676fc24cce6e16e3a1b2.jpg" alt="كوتشي ابيض">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوتشي أبيض نظيف</h3>
+                    <div class="product-price">239 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوتشي أبيض نظيف', '239 ر.س', 'https://i.pinimg.com/originals/dc/50/11/dc50113e59c4676fc24cce6e16e3a1b2.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوتشي أبيض نظيف')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوتشي شبابي رائع -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/31/18/ff/3118ffbb01a38c57be864351a9b16535.jpg" alt="كوتشي شبابي رائع">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوتشي شبابي رائع</h3>
+                    <div class="product-price">289 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوتشي شبابي رائع', '289 ر.س', 'https://i.pinimg.com/originals/31/18/ff/3118ffbb01a38c57be864351a9b16535.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوتشي شبابي رائع')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كوتشي رمادي علي ابيض -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/d1/05/ae/d105ae502e9d71aa6282fbf7f407329d.jpg" alt="كوتشي رمادي علي ابيض">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كوتشي رمادي على أبيض</h3>
+                    <div class="product-price">269 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('كوتشي رمادي على أبيض', '269 ر.س', 'https://i.pinimg.com/originals/d1/05/ae/d105ae502e9d71aa6282fbf7f407329d.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('كوتشي رمادي على أبيض')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalProductTitle"></h2>
+            <img id="modalProductImage" src="" alt="Product Image" style="max-width: 100%; height: 300px; object-fit: contain; margin: 15px 0;">
+            <p id="modalProductPrice" style="font-size: 20px; color: #4CAF50; font-weight: bold;"></p>
+            <button class="add-to-cart" onclick="addToCartFromModal()" style="padding: 10px 20px; margin-top: 15px;">إضافة للسلة</button>
+        </div>
+    </div>
+    
+    <script>
+        // Function to show product details in modal
+        function showProductDetails(title, price, imageUrl) {
+            document.getElementById('modalProductTitle').textContent = title;
+            document.getElementById('modalProductPrice').textContent = price;
+            document.getElementById('modalProductImage').src = imageUrl;
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        // Function to add product to cart
+        function addToCart(productName) {
+            alert('تمت إضافة "' + productName + '" إلى سلة التسوق');
+            // Here you can add actual cart functionality
+        }
+        
+        // Function to add product to cart from modal
+        function addToCartFromModal() {
+            const productName = document.getElementById('modalProductTitle').textContent;
+            addToCart(productName);
+            closeModal();
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

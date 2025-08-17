@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إشعارات الطلبات - فرع الرياض</title>
+    <style>
+        :root {
+            --primary-color: #6D4C41; /* لون نبيتي */
+            --secondary-color: #5D4037; /* لون نبيتي داكن */
+            --accent-color: #4E342E; /* لون نبيتي داكن جداً */
+            --light-color: #EFEBE9; /* لون بيج فاتح */
+            --dark-color: #3E2723; /* لون بني داكن */
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --danger-color: #F44336;
+            --info-color: #2196F3;
+        }
+        
+        body {
+            font-family: 'Tahoma', Arial, sans-serif;
+            background-color: #FAF9F7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .notifications-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--primary-color);
+        }
+        
+        .notifications-header h2 {
+            margin: 0;
+            color: var(--dark-color);
+        }
+        
+        .notification-badge {
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .notification-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background-color: var(--light-color);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .notification-item:hover {
+            background-color: rgba(109, 76, 65, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .notification-item.unread {
+            background-color: rgba(109, 76, 65, 0.2);
+            border-right: 3px solid var(--accent-color);
+        }
+        
+        .notification-item.unread::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+            background-color: var(--accent-color);
+        }
+        
+        .notification-content {
+            flex-grow: 1;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .notification-message {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .notification-time {
+            color: var(--accent-color);
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mark-all-read {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .mark-all-read:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: var(--light-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark-color);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .filter-btn.active:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .no-notifications {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .notification-item {
+                flex-direction: column;
+            }
+            
+            .notification-icon {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>إشعارات الطلبات - فرع الرياض</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="notifications-container">
+            <div class="notifications-header">
+                <h2><span class="notification-badge" id="unread-count">5</span> الإشعارات</h2>
+                <button class="mark-all-read" id="mark-all-read">تعيين الكل كمقروء</button>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="unread">غير المقروءة</button>
+                <button class="filter-btn" data-filter="orders">الطلبات</button>
+                <button class="filter-btn" data-filter="payments">المدفوعات</button>
+            </div>
+            
+            <ul class="notification-list" id="notification-list">
+                <!-- سيتم إضافة الإشعارات ديناميكيًا باستخدام JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الإشعارات لفرع الرياض
+        const notifications = [
+            {
+                id: 1,
+                title: "طلب جديد #RY-12546",
+                message: "تم تقديم طلب جديد من العميل محمد العتيبي بقيمة 2,250 ر.س",
+                time: "منذ 20 دقيقة",
+                type: "orders",
+                read: false,
+                branch: "الرياض"
+            },
+            {
+                id: 2,
+                title: "دفع ناجح #RY-12545",
+                message: "تم تأكيد الدفع للطلب #RY-12545 من العميل سارة القحطاني",
+                time: "منذ ساعتين",
+                type: "payments",
+                read: false,
+                branch: "الرياض"
+            },
+            {
+                id: 3,
+                title: "طلب ملغى #RY-12544",
+                message: "تم إلغاء الطلب #RY-12544 من قبل العميل عبدالله الشمراني",
+                time: "منذ 5 ساعات",
+                type: "orders",
+                read: true,
+                branch: "الرياض"
+            },
+            {
+                id: 4,
+                title: "طلب جاهز للشحن #RY-12543",
+                message: "الطلب #RY-12543 جاهز الآن للشحن إلى العميل فهد الحربي",
+                time: "منذ يوم",
+                type: "orders",
+                read: false,
+                branch: "الرياض"
+            },
+            {
+                id: 5,
+                title: "تقييم جديد",
+                message: "ترك العميل ناصر السبيعي تقييمًا 5 نجوم لطلب #RY-12542",
+                time: "منذ يومين",
+                type: "payments",
+                read: true,
+                branch: "الرياض"
+            },
+            {
+                id: 6,
+                title: "تحذير: مخزون منخفض",
+                message: "المنتج 'ساعة يدوية فاخرة' وصل إلى الحد الأدنى من المخزون",
+                time: "منذ 3 أيام",
+                type: "warning",
+                read: false,
+                branch: "الرياض"
+            }
+        ];
+
+        // عناصر DOM
+        const notificationList = document.getElementById('notification-list');
+        const unreadCountElement = document.getElementById('unread-count');
+        const markAllReadBtn = document.getElementById('mark-all-read');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // عرض الإشعارات
+        function displayNotifications(filter = 'all') {
+            notificationList.innerHTML = '';
+            
+            let filteredNotifications = notifications.filter(n => n.branch === "الرياض");
+            
+            if (filter === 'unread') {
+                filteredNotifications = filteredNotifications.filter(n => !n.read);
+            } else if (filter === 'orders') {
+                filteredNotifications = filteredNotifications.filter(n => n.type === 'orders');
+            } else if (filter === 'payments') {
+                filteredNotifications = filteredNotifications.filter(n => n.type === 'payments');
+            }
+            
+            if (filteredNotifications.length === 0) {
+                notificationList.innerHTML = '<div class="no-notifications">لا توجد إشعارات لعرضها</div>';
+                return;
+            }
+            
+            filteredNotifications.forEach(notification => {
+                const notificationItem = document.createElement('li');
+                notificationItem.className = `notification-item ${notification.read ? '' : 'unread'}`;
+                
+                let iconSymbol = '';
+                
+                switch(notification.type) {
+                    case 'orders':
+                        iconSymbol = '🛒';
+                        break;
+                    case 'payments':
+                        iconSymbol = '💰';
+                        break;
+                    case 'warning':
+                        iconSymbol = '⚠️';
+                        break;
+                    default:
+                        iconSymbol = '✉️';
+                }
+                
+                notificationItem.innerHTML = `
+                    <div class="notification-icon">${iconSymbol}</div>
+                    <div class="notification-content">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-message">${notification.message}</div>
+                        <div class="notification-time">${notification.time}</div>
+                        <div class="notification-actions">
+                            <button class="btn btn-primary" data-id="${notification.id}">عرض التفاصيل</button>
+                            ${!notification.read ? `<button class="btn btn-secondary mark-as-read" data-id="${notification.id}">تعيين كمقروء</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                notificationList.appendChild(notificationItem);
+            });
+            
+            updateUnreadCount();
+        }
+
+        // تحديث عدد الإشعارات غير المقروءة
+        function updateUnreadCount() {
+            const unreadCount = notifications.filter(n => !n.read && n.branch === "الرياض").length;
+            unreadCountElement.textContent = unreadCount;
+        }
+
+        // تعيين كل الإشعارات كمقروءة
+        function markAllAsRead() {
+            notifications.forEach(notification => {
+                if (notification.branch === "الرياض") {
+                    notification.read = true;
+                }
+            });
+            displayNotifications(document.querySelector('.filter-btn.active').dataset.filter);
+        }
+
+        // تعيين إشعار واحد كمقروء
+        function markAsRead(id) {
+            const notification = notifications.find(n => n.id === id && n.branch === "الرياض");
+            if (notification) {
+                notification.read = true;
+                displayNotifications(document.querySelector('.filter-btn.active').dataset.filter);
+            }
+        }
+
+        // تصفية الإشعارات
+        function filterNotifications(filter) {
+            filterButtons.forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            displayNotifications(filter);
+        }
+
+        // معالجة النقر على زر "تعيين الكل كمقروء"
+        markAllReadBtn.addEventListener('click', markAllAsRead);
+
+        // معالجة النقر على أزرار التصفية
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterNotifications(btn.dataset.filter);
+            });
+        });
+
+        // معالجة النقر على الإشعارات (التفويض)
+        notificationList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('mark-as-read')) {
+                const id = parseInt(e.target.dataset.id);
+                markAsRead(id);
+            } else if (e.target.classList.contains('btn-primary')) {
+                const id = parseInt(e.target.dataset.id);
+                const notification = notifications.find(n => n.id === id);
+                alert(`عرض تفاصيل الإشعار: ${notification.title}\n${notification.message}`);
+            }
+        });
+
+        // عرض الإشعارات عند تحميل الصفحة
+        displayNotifications();
+    </script>
+</body>
+</html>

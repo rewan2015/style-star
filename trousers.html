@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفح البناطيل - متجر إلكتروني</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-image: url('https://i.pinimg.com/originals/31/11/1d/31111d7cf8945f391c4b8cd79f8a3c8a.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #eee;
+            font-size: 18px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 300px;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .view-btn, .add-to-cart {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .view-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .add-to-cart {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .header {
+                height: 250px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-overlay">
+            <h1>بناطيل نسائية أنيقة</h1>
+            <p>اكتشف أحدث صيحات البناطيل النسائية من مجموعتنا المميزة</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="product-grid">
+            <!-- بنطلون تلجي -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/f6/4f/fa/f64ffa6f883f0c95c24784f0a768f447.jpg" alt="بنطلون تلجي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون تلجي شتوي دافئ</h3>
+                    <div class="product-price">229 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون تلجي شتوي دافئ', '229 ر.س', 'https://i.pinimg.com/originals/f6/4f/fa/f64ffa6f883f0c95c24784f0a768f447.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون تلجي شتوي دافئ')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- جينز كحلي -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/0a/4f/4e/0a4f4e549986c232a5e7c79ab2042728.jpg" alt="جينز كحلي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">جينز كحلي بقصة سكيني</h3>
+                    <div class="product-price">199 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('جينز كحلي بقصة سكيني', '199 ر.س', 'https://i.pinimg.com/originals/0a/4f/4e/0a4f4e549986c232a5e7c79ab2042728.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('جينز كحلي بقصة سكيني')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون ابيض قماش -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/a7/03/45/a70345434449649784f25ab1de66620c.jpg" alt="بنطلون ابيض قماش">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون أبيض من القماش</h3>
+                    <div class="product-price">179 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون أبيض من القماش', '179 ر.س', 'https://i.pinimg.com/originals/a7/03/45/a70345434449649784f25ab1de66620c.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون أبيض من القماش')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون بوي فريند -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/01/71/2a/01712af217061cb1c32766d18b1984c1.jpg" alt="بنطلون بوي فريند">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون بوي فريند مريح</h3>
+                    <div class="product-price">209 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون بوي فريند مريح', '209 ر.س', 'https://i.pinimg.com/originals/01/71/2a/01712af217061cb1c32766d18b1984c1.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون بوي فريند مريح')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون بني قماش -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/85/42/ec/8542ecf3f8784e29ff453c29be8675e9.jpg" alt="بنطلون بني قماش">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون بني من القماش</h3>
+                    <div class="product-price">189 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون بني من القماش', '189 ر.س', 'https://i.pinimg.com/originals/85/42/ec/8542ecf3f8784e29ff453c29be8675e9.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون بني من القماش')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون رمادي في اسود -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/fa/da/6a/fada6a25a8c4eee18f41e174e8f51b62.jpg" alt="بنطلون رمادي في اسود">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون رمادي بلمسات سوداء</h3>
+                    <div class="product-price">219 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون رمادي بلمسات سوداء', '219 ر.س', 'https://i.pinimg.com/originals/fa/da/6a/fada6a25a8c4eee18f41e174e8f51b62.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون رمادي بلمسات سوداء')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون بني غامق -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/b6/47/11/b647111659c05081384ecd787d4a703f.jpg" alt="بنطلون بني غامق">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون بني غامق كلاسيكي</h3>
+                    <div class="product-price">199 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون بني غامق كلاسيكي', '199 ر.س', 'https://i.pinimg.com/originals/b6/47/11/b647111659c05081384ecd787d4a703f.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون بني غامق كلاسيكي')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون قماش كتان -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/0f/78/64/0f7864833c9b42da3d9890add19e39d2.jpg" alt="بنطلون قماش كتان">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون من قماش الكتان</h3>
+                    <div class="product-price">179 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون من قماش الكتان', '179 ر.س', 'https://i.pinimg.com/originals/0f/78/64/0f7864833c9b42da3d9890add19e39d2.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون من قماش الكتان')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون ترندي -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/87/48/ae/8748aec77f0b1a57b151c1711f79e3ca.jpg" alt="بنطلون ترندي">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون ترندي بتصميم عصري</h3>
+                    <div class="product-price">239 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون ترندي بتصميم عصري', '239 ر.س', 'https://i.pinimg.com/originals/87/48/ae/8748aec77f0b1a57b151c1711f79e3ca.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون ترندي بتصميم عصري')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بنطلون كلاسيك -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.pinimg.com/originals/a5/6e/ee/a56eee158a90e4d60d94d8de30a7634d.jpg" alt="بنطلون كلاسيك">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بنطلون كلاسيكي أنيق</h3>
+                    <div class="product-price">189 ر.س</div>
+                    <div class="product-actions">
+                        <button class="view-btn" onclick="showProductDetails('بنطلون كلاسيكي أنيق', '189 ر.س', 'https://i.pinimg.com/originals/a5/6e/ee/a56eee158a90e4d60d94d8de30a7634d.jpg')">عرض</button>
+                        <button class="add-to-cart" onclick="addToCart('بنطلون كلاسيكي أنيق')">إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalProductTitle"></h2>
+            <img id="modalProductImage" src="" alt="Product Image" style="max-width: 100%; height: 400px; object-fit: contain; margin: 15px 0;">
+            <p id="modalProductPrice" style="font-size: 20px; color: #4CAF50; font-weight: bold;"></p>
+            <button class="add-to-cart" onclick="addToCartFromModal()" style="padding: 10px 20px; margin-top: 15px;">إضافة للسلة</button>
+        </div>
+    </div>
+    
+    <script>
+        // Function to show product details in modal
+        function showProductDetails(title, price, imageUrl) {
+            document.getElementById('modalProductTitle').textContent = title;
+            document.getElementById('modalProductPrice').textContent = price;
+            document.getElementById('modalProductImage').src = imageUrl;
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        // Function to add product to cart
+        function addToCart(productName) {
+            alert('تمت إضافة "' + productName + '" إلى سلة التسوق');
+            // Here you can add actual cart functionality
+        }
+        
+        // Function to add product to cart from modal
+        function addToCartFromModal() {
+            const productName = document.getElementById('modalProductTitle').textContent;
+            addToCart(productName);
+            closeModal();
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

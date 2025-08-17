@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - وسائل الدفع | متجر الملابس</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-image: url('https://i.pinimg.com/originals/e5/b7/a0/e5b7a03bbc18dd6ee677d210654bfc3a.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f8a5c2;
+        }
+        
+        h1 {
+            color: #e84393;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: #f8a5c2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background-color: #e84393;
+        }
+        
+        .step.completed .step-number {
+            background-color: #78e08f;
+        }
+        
+        .step-title {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .step.active .step-title {
+            color: #e84393;
+            font-weight: 500;
+        }
+        
+        .checkout-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #f0f0f0;
+            z-index: 0;
+        }
+        
+        .payment-methods {
+            margin-top: 30px;
+        }
+        
+        .payment-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #f8a5c2;
+        }
+        
+        .payment-card.selected {
+            border: 2px solid #e84393;
+            background-color: #fff9fb;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            margin-left: 20px;
+            object-fit: contain;
+        }
+        
+        .payment-details {
+            flex: 1;
+        }
+        
+        .payment-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .payment-description {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .radio-input {
+            width: 20px;
+            height: 20px;
+            accent-color: #e84393;
+        }
+        
+        .order-summary {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #eee;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-block;
+            text-align: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            box-shadow: 0 4px 10px rgba(232, 67, 147, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(232, 67, 147, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #e84393;
+            color: #e84393;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(232, 67, 147, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .payment-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-icon {
+                margin-left: 0;
+                margin-bottom: 15px;
+            }
+            
+            .step-title {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>إتمام الطلب</h1>
+            <p>اختر وسيلة الدفع المناسبة لك</p>
+        </header>
+        
+        <div class="checkout-steps">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-title">عربة التسوق</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-title">معلومات الشحن</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">3</div>
+                <div class="step-title">طريقة الدفع</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">تأكيد الطلب</div>
+            </div>
+        </div>
+        
+        <div class="payment-methods">
+            <h2 style="margin-bottom: 20px; color: #555;">اختر طريقة الدفع</h2>
+            
+            <div class="payment-card selected" onclick="selectPayment('paypal')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png" alt="PayPal" class="payment-icon">
+                <div class="payment-details">
+                    <div class="payment-title">PayPal</div>
+                    <div class="payment-description">دفع آمن عبر حساب PayPal الخاص بك</div>
+                </div>
+                <input type="radio" name="payment" id="paypal" class="radio-input" checked>
+            </div>
+            
+            <div class="payment-card" onclick="selectPayment('instapay')">
+                <img src="https://www.instapay.com/images/logo.png" alt="InstaPay" class="payment-icon">
+                <div class="payment-details">
+                    <div class="payment-title">InstaPay</div>
+                    <div class="payment-description">تحويل فوري عبر الخدمات البنكية</div>
+                </div>
+                <input type="radio" name="payment" id="instapay" class="radio-input">
+            </div>
+            
+            <div class="payment-card" onclick="selectPayment('cod')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2331/2331966.png" alt="الدفع عند الاستلام" class="payment-icon">
+                <div class="payment-details">
+                    <div class="payment-title">الدفع عند الاستلام</div>
+                    <div class="payment-description">ادفع عند استلام طلبك في العنوان المحدد</div>
+                </div>
+                <input type="radio" name="payment" id="cod" class="radio-input">
+            </div>
+        </div>
+        
+        <div class="order-summary">
+            <div class="summary-title">ملخص الطلب</div>
+            
+            <div class="summary-item">
+                <span>مجموع المنتجات:</span>
+                <span>1,247 ر.س</span>
+            </div>
+            
+            <div class="summary-item">
+                <span>رسوم الشحن:</span>
+                <span>25 ر.س</span>
+            </div>
+            
+            <div class="summary-item">
+                <span>الخصم:</span>
+                <span>-50 ر.س</span>
+            </div>
+            
+            <div class="summary-total">
+                <span>المجموع النهائي:</span>
+                <span style="color: #e84393;">1,222 ر.س</span>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <button class="btn btn-outline">العودة إلى معلومات الشحن</button>
+            <button class="btn btn-primary">تأكيد الطلب</button>
+        </div>
+    </div>
+
+    <script>
+        function selectPayment(method) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            document.querySelector(`#${method}`).parentElement.classList.add('selected');
+            
+            // Update radio button
+            document.getElementById(method).checked = true;
+        }
+        
+        // Handle form submission
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            const selectedMethod = document.querySelector('input[name="payment"]:checked').id;
+            
+            // Here you would typically send the payment method to your backend
+            alert(`تم اختيار طريقة الدفع: ${document.querySelector(`#${selectedMethod}`).parentElement.querySelector('.payment-title').textContent}`);
+            
+            // Redirect to confirmation page or process payment
+            // window.location.href = '/confirm-order';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع حالة الطلب - متجر إلكتروني</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.pinimg.com/736x/f1/99/9c/f1999ce457044447456370aed8c57849.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-info {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .order-info h2 {
+            margin-top: 0;
+            color: #14536D;
+            border-bottom: 2px solid #14536D;
+            padding-bottom: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background-color: #ddd;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #14536D;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #14536D;
+        }
+        
+        .timeline-content {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 3px solid #14536D;
+        }
+        
+        .timeline-date {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-weight: bold;
+            color: #14536D;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-desc {
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .status-completed {
+            color: #388E3C;
+        }
+        
+        .status-current {
+            color: #FFA000;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            color: #777;
+        }
+        
+        .search-order {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .search-order input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .search-order button {
+            padding: 12px 20px;
+            background-color: #14536D;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .search-order button:hover {
+            background-color: #0D3A4D;
+        }
+        
+        .order-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .print-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .print-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .contact-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .contact-btn:hover {
+            background-color: #388E3C;
+        }
+        
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-overlay">
+            <h1>تتبع حالة الطلب</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="search-order">
+            <input type="text" placeholder="أدخل رقم الطلب...">
+            <button>بحث</button>
+        </div>
+        
+        <div class="order-info">
+            <h2>معلومات الطلب</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">رقم الطلب:</div>
+                    <div>#123456</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">تاريخ الطلب:</div>
+                    <div>15 نوفمبر 2023</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">الحالة الحالية:</div>
+                    <div class="status-current">قيد الشحن</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">إجمالي الطلب:</div>
+                    <div>450 ر.س</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">طريقة الدفع:</div>
+                    <div>الدفع عند الاستلام</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">طريقة الشحن:</div>
+                    <div>سريع (2-3 أيام عمل)</div>
+                </div>
+            </div>
+        </div>
+        
+        <h2>مسار الطلب</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">15 نوفمبر 2023 - 10:30 ص</div>
+                    <div class="timeline-title status-completed">تم استلام الطلب</div>
+                    <div class="timeline-desc">تم استلام طلبك بنجاح وسيتم معالجته قريباً</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">15 نوفمبر 2023 - 2:15 م</div>
+                    <div class="timeline-title status-completed">تم التحقق من الطلب</div>
+                    <div class="timeline-desc">تم التحقق من تفاصيل الطلب والمعلومات</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">16 نوفمبر 2023 - 9:00 ص</div>
+                    <div class="timeline-title status-completed">تم تجهيز الطلب</div>
+                    <div class="timeline-desc">تم تجهيز الطلب للشحن</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">16 نوفمبر 2023 - 3:30 م</div>
+                    <div class="timeline-title status-current">قيد الشحن</div>
+                    <div class="timeline-desc">تم تسليم الطلب لشركة الشحن</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-title status-pending">التسليم</div>
+                    <div class="timeline-desc">سيتم تسليم الطلب في أقرب وقت</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-actions">
+            <button class="action-btn print-btn">طباعة التفاصيل</button>
+            <a href="contact us.html" class="action-btn contact-btn">اتصل بنا</a>
+            <a href="cancel order.html" class="action-btn cancel-btn">إلغاء الطلب</a>
+        </div>
+    </div>
+</body>
+</html>

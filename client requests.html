@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي - متجر الملابس | </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-image: url('https://i.pinimg.com/originals/e5/b7/a0/e5b7a03bbc18dd6ee677d210654bfc3a.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f8a5c2;
+            position: relative;
+        }
+        
+        .branch-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .branch-name {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.3);
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .branch-icon {
+            margin-left: 8px;
+            font-size: 1.1em;
+        }
+        
+        h1 {
+            color: #e84393;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .order-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background-color: #f8f8f8;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(232, 67, 147, 0.2);
+        }
+        
+        .orders-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .order-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f3f3f3;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .order-header {
+            background: linear-gradient(135deg, #f8a5c2, #fbc2d4);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-id {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .order-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .order-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-delivered {
+            background-color: #78e08f;
+            color: #0a3d62;
+        }
+        
+        .status-shipped {
+            background-color: #f6b93b;
+            color: #0a3d62;
+        }
+        
+        .status-processing {
+            background-color: #82ccdd;
+            color: #0a3d62;
+        }
+        
+        .order-items {
+            padding: 20px;
+        }
+        
+        .item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .item-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-left: 15px;
+            border: 1px solid #f8f8f8;
+            transition: transform 0.3s ease;
+        }
+        
+        .item-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.05rem;
+        }
+        
+        .item-price {
+            color: #e84393;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .item-quantity {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background-color: #fafafa;
+            border-top: 1px solid #eee;
+        }
+        
+        .order-total {
+            font-weight: 700;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            box-shadow: 0 4px 10px rgba(232, 67, 147, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(232, 67, 147, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #e84393;
+            color: #e84393;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(232, 67, 147, 0.05);
+        }
+        
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-orders img {
+            width: 160px;
+            opacity: 0.7;
+            margin-bottom: 25px;
+        }
+        
+        .empty-orders h3 {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .empty-orders p {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .btn-lg {
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .orders-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-tabs {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            
+            .tab {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .branch-name {
+                padding: 8px 20px;
+                font-size: 1.1rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="branch-info">
+                <div class="branch-name">
+                    <span class="branch-icon">📍</span>
+                    
+                </div>
+            </div>
+            <h1>طلباتي</h1>
+            <p>يمكنك تتبع جميع طلباتك السابقة والحالية هنا</p>
+        </header>
+        
+        <div class="order-tabs">
+            <div class="tab active">الكل</div>
+            <div class="tab">قيد المعالجة</div>
+            <div class="tab">تم الشحن</div>
+            <div class="tab">مكتمل</div>
+            <div class="tab">ملغي</div>
+        </div>
+        
+        <div class="orders-container">
+            <!-- Order 1 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">طلب #ORD-2023-7865</div>
+                        <div class="order-date">12 مايو 2023</div>
+                    </div>
+                    <div class="order-status status-delivered">مكتمل</div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/64/7d/3c/647d3c21c6d7018866eee0b5d8045b76.jpg" alt="بلوزة شيفون" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">بلوزة شيفون</div>
+                            <div class="item-price">149 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/30/29/9f/30299fc78100beb57e5023dbafe3fd84.jpg" alt="بنطلون أسود" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">بنطلون أسود</div>
+                            <div class="item-price">199 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/e5/16/4f/e5164f799408d60e5c17194d94990915.jpg" alt="اكسسوار يد" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">اكسسوار يد</div>
+                            <div class="item-price">89 ر.س</div>
+                            <div class="item-quantity">الكمية: 2</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-footer">
+                    <div class="order-total">الإجمالي: 526 ر.س</div>
+                    <div class="order-actions">
+                        <a href="timeline tracking.html" class="btn btn-outline">تتبع الشحن</a>
+                        <button class="btn btn-primary">إعادة طلب</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order 2 -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">طلب #ORD-2023-6542</div>
+                        <div class="order-date">5 يونيو 2023</div>
+                    </div>
+                    <div class="order-status status-shipped">تم الشحن</div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/45/c7/ce/45c7ceb30eca6235dc3fc24e5d4f7904.png" alt="فستان" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان مشجر</div>
+                            <div class="item-price">349 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/94/64/6e/94646e8b6cc78c6e8c446bad3048bd74.jpg" alt="سلسلة" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">سلسلة فضية</div>
+                            <div class="item-price">129 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-footer">
+                    <div class="order-total">الإجمالي: 478 ر.س</div>
+                    <div class="order-actions">
+                        <a href="timeline tracking.html" class="btn btn-outline">تتبع الشحن</a>
+                        <a href="contact us.html" class="btn btn-primary">تواصل معنا</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order 3 - أكسسوارات -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">طلب #ORD-2023-3456</div>
+                        <div class="order-date">10 أغسطس 2023</div>
+                    </div>
+                    <div class="order-status status-delivered">مكتمل</div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/77/28/91/77289149e93c8cff458c8ba414e4cd40.jpg" alt="كوليه اكسسوار" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">كوليه اكسسوار</div>
+                            <div class="item-price">159 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/75/87/4a/75874a4812a8af3bd7d25a7366f060c6.jpg" alt="طقم جولد" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">طقم جولد</div>
+                            <div class="item-price">229 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/26/f4/8b/26f48beed9b3d6cda64d7e6b96bf1463.jpg" alt="خاتم يد" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">خاتم يد</div>
+                            <div class="item-price">99 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/66/b3/79/66b379820ad6aa4c56ac3217da64571c.jpg" alt="اساور جولد" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">اساور جولد</div>
+                            <div class="item-price">179 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-footer">
+                    <div class="order-total">الإجمالي: 666 ر.س</div>
+                    <div class="order-actions">
+                        <button class="btn btn-outline">تقييم المنتجات</button>
+                        <button class="btn btn-primary">إعادة طلب</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order 4 - فساتين -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">طلب #ORD-2023-7890</div>
+                        <div class="order-date">25 يوليو 2023</div>
+                    </div>
+                    <div class="order-status status-shipped">تم الشحن</div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/f5/5e/a8/f55ea8581f5aa011c5f77eb7b374b974.png" alt="فستان ستان" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان ستان</div>
+                            <div class="item-price">399 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/72/f0/53/72f0531f724bdded748c40876242ddf6.jpg" alt="فستان بيج" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان بيج</div>
+                            <div class="item-price">349 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/be/d5/27/bed5275aa444a24007b31903560d4371.jpg" alt="فستان سواريه" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان سواريه</div>
+                            <div class="item-price">499 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-footer">
+                    <div class="order-total">الإجمالي: 1,247 ر.س</div>
+                    <div class="order-actions">
+                        <a href="timeline tracking.html" class="btn btn-outline">تتبع الشحن</a>
+                        <a href="contact us.html" class="btn btn-primary">تواصل معنا</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order 5 - فساتين وبناطيل -->
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">طلب #ORD-2023-5678</div>
+                        <div class="order-date">5 أغسطس 2023</div>
+                    </div>
+                    <div class="order-status status-processing">قيد المعالجة</div>
+                </div>
+                
+                <div class="order-items">
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/dd/60/2c/dd602ccd2ada1045217bc56537f544e3.jpg" alt="فستان سهره" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان سهره</div>
+                            <div class="item-price">429 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/44/3f/61/443f619a2827f0cfcb81a9cfb091f9fa.jpg" alt="فستان بينك" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">فستان بينك</div>
+                            <div class="item-price">379 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/d0/17/70/d017705691f2649987a0e686b209a5d7.jpg" alt="بنطلون جينز" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">بنطلون جينز</div>
+                            <div class="item-price">249 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="item">
+                        <img src="https://i.pinimg.com/originals/e8/ca/ac/e8caacf32fbcfae49a5d27b7a26c5a41.jpg" alt="بنطلون تلجي" class="item-img">
+                        <div class="item-details">
+                            <div class="item-name">بنطلون تلجي</div>
+                            <div class="item-price">299 ر.س</div>
+                            <div class="item-quantity">الكمية: 1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-footer">
+                    <div class="order-total">الإجمالي: 1,356 ر.س</div>
+                    <div class="order-actions">
+                        <button class="btn btn-outline">تفاصيل الطلب</button>
+                        <button class="btn btn-primary">تعديل الطلب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Empty Orders State (hidden by default) -->
+        <!-- <div class="empty-orders">
+            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="لا توجد طلبات">
+            <h3>لا توجد طلبات حتى الآن</h3>
+            <p>يمكنك تصفح متجرنا وإضافة منتجاتك المفضلة إلى السلة</p>
+            <button class="btn btn-primary btn-lg">تسوق الآن</button>
+        </div> -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الفواتير</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* تخصيصات Staael */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #f97316;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        .invoice-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .invoice-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-paid {
+            background-color: #ecfdf5;
+            color: #059669;
+            border-left-color: #059669;
+        }
+        
+        .status-pending {
+            background-color: #fffbeb;
+            color: #d97706;
+            border-left-color: #d97706;
+        }
+        
+        .status-cancelled {
+            background-color: #fee2e2;
+            color: #dc2626;
+            border-left-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="container mx-auto px-4 py-8">
+        <!-- عنوان الصفحة وأزرار التحكم -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">إدارة الفواتير</h1>
+                <p class="text-gray-600 mt-1">عرض وتتبع جميع فواتير المتجر</p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="ابحث برقم الفاتورة..." 
+                        class="pr-10 pl-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary w-full"
+                    >
+                    <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                </div>
+                <button class="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-plus"></i>
+                    إنشاء فاتورة
+                </button>
+            </div>
+        </div>
+
+        <!-- فلترة الفواتير -->
+        <div class="bg-white p-4 rounded-xl shadow-sm mb-6">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <select class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                        <option value="">كل الحالات</option>
+                        <option value="paid">مدفوعة</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="cancelled">ملغاة</option>
+                    </select>
+                    
+                    <select class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                        <option value="">كل العملاء</option>
+                        <option value="1">محمد أحمد</option>
+                        <option value="2">سارة عبدالله</option>
+                    </select>
+                    
+                    <input 
+                        type="date" 
+                        class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary"
+                        placeholder="من تاريخ"
+                    >
+                    
+                    <input 
+                        type="date" 
+                        class="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary"
+                        placeholder="إلى تاريخ"
+                    >
+                </div>
+                
+                <button class="bg-white border border-primary text-primary hover:bg-primary hover:text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-filter mr-2"></i>
+                    تصفية
+                </button>
+            </div>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-blue-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500">إجمالي الفواتير</p>
+                        <h3 class="text-2xl font-bold mt-1">248</h3>
+                    </div>
+                    <div class="bg-blue-100 text-blue-600 p-2 rounded-lg">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-green-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500">مدفوعة</p>
+                        <h3 class="text-2xl font-bold mt-1">186</h3>
+                    </div>
+                    <div class="bg-green-100 text-green-600 p-2 rounded-lg">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-yellow-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500">قيد الانتظار</p>
+                        <h3 class="text-2xl font-bold mt-1">42</h3>
+                    </div>
+                    <div class="bg-yellow-100 text-yellow-600 p-2 rounded-lg">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-red-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500">ملغاة</p>
+                        <h3 class="text-2xl font-bold mt-1">20</h3>
+                    </div>
+                    <div class="bg-red-100 text-red-600 p-2 rounded-lg">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الفواتير -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">رقم الفاتورة</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">العميل</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المبلغ</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- فاتورة 1 -->
+                        <tr class="invoice-card status-paid hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-primary">#INV-2023-001</div>
+                                <div class="text-sm text-gray-500">طلب #ORD-456</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">محمد أحمد</div>
+                                <div class="text-sm text-gray-500">m.ahmed@example.com</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">15/08/2023</div>
+                                <div class="text-sm text-gray-500">03:45 م</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-bold">1,245 ريال</div>
+                                <div class="text-sm text-gray-500">شامل الضريبة</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    مدفوعة
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-left">
+                                <div class="flex justify-end space-x-2 space-x-reverse">
+                                    <button class="text-primary hover:text-primary-hover p-2 rounded-full hover:bg-primary/10">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="text-secondary hover:text-secondary p-2 rounded-full hover:bg-secondary/10">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-gray-600 hover:text-dark p-2 rounded-full hover:bg-gray-100">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- فاتورة 2 -->
+                        <tr class="invoice-card status-pending hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-primary">#INV-2023-002</div>
+                                <div class="text-sm text-gray-500">طلب #ORD-457</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">سارة عبدالله</div>
+                                <div class="text-sm text-gray-500">s.abdullah@example.com</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">14/08/2023</div>
+                                <div class="text-sm text-gray-500">11:20 ص</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-bold">845 ريال</div>
+                                <div class="text-sm text-gray-500">شامل الضريبة</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    قيد الانتظار
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-left">
+                                <div class="flex justify-end space-x-2 space-x-reverse">
+                                    <button class="text-primary hover:text-primary-hover p-2 rounded-full hover:bg-primary/10">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="text-secondary hover:text-secondary p-2 rounded-full hover:bg-secondary/10">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-gray-600 hover:text-dark p-2 rounded-full hover:bg-gray-100">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- فاتورة 3 -->
+                        <tr class="invoice-card status-cancelled hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium text-primary">#INV-2023-003</div>
+                                <div class="text-sm text-gray-500">طلب #ORD-458</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">علي محمد</div>
+                                <div class="text-sm text-gray-500">a.mohamed@example.com</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-medium">13/08/2023</div>
+                                <div class="text-sm text-gray-500">09:15 ص</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="font-bold">2,150 ريال</div>
+                                <div class="text-sm text-gray-500">شامل الضريبة</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 rounded-full text-sm font-medium">
+                                    <i class="fas fa-times-circle mr-1"></i>
+                                    ملغاة
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-left">
+                                <div class="flex justify-end space-x-2 space-x-reverse">
+                                    <button class="text-primary hover:text-primary-hover p-2 rounded-full hover:bg-primary/10">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="text-secondary hover:text-secondary p-2 rounded-full hover:bg-secondary/10">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="text-gray-600 hover:text-dark p-2 rounded-full hover:bg-gray-100">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- تذييل الجدول (Pagination) -->
+            <div class="bg-gray-50 px-6 py-4 flex items-center justify-between border-t border-gray-200">
+                <div class="flex-1 flex justify-between sm:hidden">
+                    <button class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        السابق
+                    </button>
+                    <button class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        التالي
+                    </button>
+                </div>
+                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            عرض
+                            <span class="font-medium">1</span>
+                            إلى
+                            <span class="font-medium">3</span>
+                            من
+                            <span class="font-medium">24</span>
+                            نتائج
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                            <button class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span class="sr-only">السابق</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button aria-current="page" class="z-10 bg-primary border-primary text-white relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                1
+                            </button>
+                            <button class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                2
+                            </button>
+                            <button class="bg-white border-gray-300 text-gray-500 hover:bg-gray-50 relative inline-flex items-center px-4 py-2 border text-sm font-medium">
+                                3
+                            </button>
+                            <button class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span class="sr-only">التالي</span>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء فاتورة -->
+    <div id="createInvoiceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl">
+            <div class="flex justify-between items-center border-b p-6">
+                <h3 class="text-lg font-semibold">إنشاء فاتورة جديدة</h3>
+                <button data-close-invoice-modal class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">العميل</label>
+                        <select class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                            <option>اختر عميل...</option>
+                            <option>محمد أحمد</option>
+                            <option>سارة عبدالله</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">تاريخ الفاتورة</label>
+                        <input type="date" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">تاريخ الاستحقاق</label>
+                        <input type="date" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">طريقة الدفع</label>
+                        <select class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary">
+                            <option>بطاقة ائتمان</option>
+                            <option>تحويل بنكي</option>
+                            <option>الدفع عند الاستلام</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h4 class="text-md font-semibold mb-4 border-b pb-2">المنتجات</h4>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-2 text-right">المنتج</th>
+                                <th class="px-4 py-2 text-right">الكمية</th>
+                                <th class="px-4 py-2 text-right">السعر</th>
+                                <th class="px-4 py-2 text-right">الخصم</th>
+                                <th class="px-4 py-2 text-right">المجموع</th>
+                                <th class="px-4 py-2 text-right"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-2">
+                                    <select class="w-full px-3 py-1 border rounded">
+                                        <option>اختر منتج...</option>
+                                        <option>تيشيرت رجالي</option>
+                                        <option>هاتف ذكي</option>
+                                    </select>
+                                </td>
+                                <td class="px-4 py-2">
+                                    <input type="number" value="1" min="1" class="w-20 px-3 py-1 border rounded">
+                                </td>
+                                <td class="px-4 py-2">
+                                    <input type="number" value="50" class="w-24 px-3 py-1 border rounded">
+                                </td>
+                                <td class="px-4 py-2">
+                                    <input type="number" value="0" class="w-20 px-3 py-1 border rounded">
+                                </td>
+                                <td class="px-4 py-2 font-medium">50 ريال</td>
+                                <td class="px-4 py-2">
+                                    <button type="button" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <button type="button" class="text-primary hover:text-primary-hover mb-6 flex items-center">
+                    <i class="fas fa-plus-circle mr-2"></i>
+                    إضافة منتج آخر
+                </button>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">ملاحظات</label>
+                        <textarea rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between mb-2">
+                            <span>المجموع الفرعي:</span>
+                            <span class="font-medium">50 ريال</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span>الخصم:</span>
+                            <span class="font-medium">0 ريال</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span>الضريبة (15%):</span>
+                            <span class="font-medium">7.5 ريال</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-2 mt-2">
+                            <span class="font-bold">الإجمالي:</span>
+                            <span class="font-bold text-lg">57.5 ريال</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-end space-x-3 space-x-reverse">
+                    <button type="button" data-close-invoice-modal class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover">
+                        حفظ الفاتورة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // تفعيل البحث
+        document.querySelector("input[placeholder='ابحث برقم الفاتورة...']").addEventListener("input", function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll("tbody tr");
+            
+            rows.forEach(row => {
+                const invoiceNumber = row.querySelector("td:first-child div:first-child").textContent.toLowerCase();
+                if (invoiceNumber.includes(searchValue)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+
+        // فتح وإغلاق نافذة إنشاء فاتورة
+        document.querySelector("button.bg-primary").addEventListener("click", function() {
+            document.getElementById("createInvoiceModal").classList.remove("hidden");
+        });
+
+        document.querySelectorAll("[data-close-invoice-modal]").forEach(button => {
+            button.addEventListener("click", function() {
+                document.getElementById("createInvoiceModal").classList.add("hidden");
+            });
+        });
+
+        // إغلاق النافذة عند النقر خارجها
+        document.getElementById("createInvoiceModal").addEventListener("click", function(e) {
+            if (e.target === this) {
+                this.classList.add("hidden");
+            }
+        });
+    </script>
+</body>
+</html>

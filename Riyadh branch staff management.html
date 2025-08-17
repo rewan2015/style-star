@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة موظفي فرع الرياض - نظام E-commerce</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* أنماط عامة */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://i.pinimg.com/originals/a8/79/cf/a879cf8cf2cfa0f1de8d8cec184c022e.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        /* تدرج ألوان جميل للخلفية */
+        main {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            margin: 20px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* أنماط الصور الرمزية */
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e9ecef;
+        }
+        
+        /* أنماط الحالة */
+        .status-active {
+            color: #28a745;
+        }
+        
+        .status-inactive {
+            color: #dc3545;
+        }
+        
+        /* أنماط الصلاحيات */
+        .role-manager {
+            background-color: #6f42c1 !important;
+            color: white !important;
+        }
+        
+        .role-supervisor {
+            background-color: #d63384 !important;
+            color: white !important;
+        }
+        
+        .role-staff {
+            background-color: #fd7e14 !important;
+            color: white !important;
+        }
+        
+        /* أنماط رأس الفرع */
+        .branch-header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e3e8;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* أنماط الشريط الجانبي المعدلة */
+        #sidebar {
+            width: 220px !important;
+            background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%) !important;
+            min-height: 100vh;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: #d1d5db !important;
+            padding: 12px 20px !important;
+            border-radius: 0;
+            margin-bottom: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+            color: #ffffff !important;
+            transform: translateX(-5px);
+            border-left: 3px solid #4b6cb7;
+        }
+        
+        .nav-link.active {
+            background-color: rgba(75, 108, 183, 0.3) !important;
+            color: #ffffff !important;
+            font-weight: bold;
+            border-left: 3px solid #4b6cb7;
+        }
+        
+        .sidebar-header {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .bi {
+            font-size: 1.1rem;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        
+        /* تحسينات للجدول */
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e3e8;
+            background-color: rgba(255,255,255,0.9);
+        }
+        
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #e0e3e8;
+        }
+        
+        .table td {
+            vertical-align: middle;
+            border-color: #e9ecef;
+        }
+        
+        /* تحسينات للأزرار */
+        .btn-sm {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+        
+        .btn-primary {
+            background-color: #4b6cb7;
+            border-color: #4b6cb7;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5a9c;
+            border-color: #3a5a9c;
+        }
+        
+        .btn-outline-primary {
+            color: #4b6cb7;
+            border-color: #4b6cb7;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: #4b6cb7;
+            color: white;
+        }
+        
+        /* تحسينات للبطاقات */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: rgba(255,255,255,0.95);
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e3e8;
+            font-weight: 600;
+        }
+        
+        /* تحسينات للترقيم */
+        .pagination .page-item.active .page-link {
+            background-color: #4b6cb7;
+            border-color: #4b6cb7;
+        }
+        
+        .page-link {
+            color: #4b6cb7;
+        }
+        
+        /* تحسينات للنماذج */
+        .form-control, .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.25);
+        }
+        
+        /* ألوان خاصة بالفرع */
+        .branch-color {
+            color: #4b6cb7;
+        }
+        
+        /* تأثيرات إضافية */
+        .badge {
+            padding: 5px 10px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .border-bottom {
+            border-bottom: 1px solid #e0e3e8 !important;
+        }
+        
+        /* تعديلات للهيدر */
+        .main-header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .main-header h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        /* قائمة الطلبات الجانبية */
+        .orders-submenu {
+            list-style: none;
+            padding-right: 0;
+            margin-top: 5px;
+        }
+        
+        .orders-submenu .nav-link {
+            padding: 8px 15px 8px 30px !important;
+            font-size: 0.85rem;
+        }
+        
+        .orders-submenu .badge {
+            font-size: 0.7rem;
+            padding: 3px 6px;
+        }
+        
+        /* أنماط الكاروسيل المضافة */
+        .carousel {
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .carousel-item img {
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            background-color: rgba(0,0,0,0.6);
+            border-radius: 10px;
+            padding: 15px;
+            bottom: 20px;
+            right: 20px;
+            left: auto;
+            width: 40%;
+            text-align: right;
+        }
+        
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+        }
+        
+        .carousel-indicators {
+            margin-bottom: 0;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- القائمة الجانبية المعدلة -->
+            <nav id="sidebar" class="col-md-2 d-md-block sidebar">
+                <div class="position-sticky pt-2">
+                    <div class="sidebar-header">
+                        <h3><i class="bi bi-gear me-2"></i>لوحة التحكم</h3>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="customer dashboard.html">
+                                <i class="bi bi-people-fill me-2"></i>
+                                المستخدمين
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin dashboard.html">
+                                <i class="bi bi-shield-lock me-2"></i>
+                                المشرفين
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                <i class="bi bi-shop me-2"></i>
+                                فروع المتجر
+                            </a>
+                        </li>
+                        
+                        <!-- قسم الطلبات المضاف -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-cart-check me-2"></i>
+                                الطلبات
+                                <span class="badge bg-primary float-start">24</span>
+                            </a>
+                            <ul class="orders-submenu">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-hourglass-split me-1"></i>
+                                        قيد الانتظار
+                                        <span class="badge bg-warning float-start">8</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-truck me-1"></i>
+                                        قيد التجهيز
+                                        <span class="badge bg-info float-start">12</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        مكتملة
+                                        <span class="badge bg-success float-start">4</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        ملغاة
+                                        <span class="badge bg-danger float-start">0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="Riyadh branch staff management.html">
+                                <i class="bi bi-geo-alt-fill me-2"></i>
+                                فرع الرياض
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="jaddah branch staff.html">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                فرع جدة
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Dammam branch staff management.html">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                فرع الدمام
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="bi bi-graph-up me-2"></i>
+                                التقارير
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="bi bi-sliders me-2"></i>
+                                الإعدادات
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="col-md-10 ms-sm-auto px-md-4 py-4">
+
+                <!-- الكاروسيل المعدل بالصور الجديدة -->
+                <div id="branchCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#branchCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://i.pinimg.com/originals/89/95/3b/89953b5c310da5a35a624d768de0f2cf.jpg" class="d-block w-100" alt="فرع الرياض">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>فرع الرياض الرئيسي</h5>
+                                <p>أكبر فروعنا وأحدثها في العاصمة الرياض</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.pinimg.com/originals/0d/cc/5b/0dcc5bdd016bed117ceb9d05f65092c1.jpg" class="d-block w-100" alt="عروض الموظفين">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>عروض خاصة للموظفين</h5>
+                                <p>خصومات حصرية لموظفي فرع الرياض</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://i.pinimg.com/originals/dd/85/65/dd8565f21a4ddbf62cb08c45c1e43d37.jpg" class="d-block w-100" alt="تدريب الموظفين">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>برامج تدريب الموظفين</h5>
+                                <p>ورش عمل شهرية لتنمية مهارات فريق العمل</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#branchCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#branchCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <!-- معلومات الفرع -->
+                <div class="branch-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="branch-color"><i class="bi bi-geo-alt-fill me-2"></i> فرع الرياض</h2>
+                            <p class="mb-0 text-muted">الفرع الرئيسي - مركز الإدارة</p>
+                        </div>
+                        <div class="text-end">
+                            <p class="mb-1"><strong>عنوان الفرع:</strong> الرياض، العليا، شارع الملك فهد</p>
+                            <p class="mb-0"><strong>هاتف الفرع:</strong> 0112345678</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="bi bi-people-fill me-2 branch-color"></i> إدارة موظفي الفرع</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBranchAdminModal">
+                            <i class="bi bi-plus-circle me-1"></i> إضافة موظف جديد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- فلترة البحث -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <label for="branchAdminSearch" class="form-label">بحث</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="branchAdminSearch" placeholder="ابحث بالاسم أو البريد الإلكتروني">
+                                        <button class="btn btn-outline-secondary" type="button">
+                                            <i class="bi bi-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="branchAdminRole" class="form-label">الوظيفة</label>
+                                    <select id="branchAdminRole" class="form-select">
+                                        <option value="">الكل</option>
+                                        <option value="manager">مدير فرع</option>
+                                        <option value="supervisor">مشرف</option>
+                                        <option value="staff">موظف</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary w-100">تصفية</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- جدول موظفي الفرع -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الموظف</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>الوظيفة</th>
+                                        <th>تاريخ التعيين</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="admin-avatar me-2">
+                                                <div>
+                                                    <div>خالد أحمد</div>
+                                                    <small class="text-muted">مدير الفرع</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>khalid@example.com</td>
+                                        <td><span class="badge role-manager">مدير فرع</span></td>
+                                        <td>2023-01-15</td>
+                                        <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editBranchAdminModal">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="admin-avatar me-2">
+                                                <div>
+                                                    <div>نورة محمد</div>
+                                                    <small class="text-muted">مشرفة مخازن</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>noura@example.com</td>
+                                        <td><span class="badge role-supervisor">مشرف</span></td>
+                                        <td>2023-03-20</td>
+                                        <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="admin-avatar me-2">
+                                                <div>
+                                                    <div>علي سعد</div>
+                                                    <small class="text-muted">موظف مبيعات</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>ali@example.com</td>
+                                        <td><span class="badge role-staff">موظف</span></td>
+                                        <td>2023-05-10</td>
+                                        <td><i class="bi bi-check-circle-fill status-active"></i> نشط</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40" alt="صورة الموظف" class="admin-avatar me-2">
+                                                <div>
+                                                    <div>سارة عبدالله</div>
+                                                    <small class="text-muted">موظفة استقبال</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>sara.a@example.com</td>
+                                        <td><span class="badge role-staff">موظف</span></td>
+                                        <td>2023-06-05</td>
+                                        <td><i class="bi bi-x-circle-fill status-inactive"></i> غير نشط</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- الترقيم -->
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center mt-4">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">السابق</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">التالي</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة موظف جديد -->
+    <div class="modal fade" id="addBranchAdminModal" tabindex="-1" aria-labelledby="addBranchAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="addBranchAdminModalLabel">إضافة موظف لفرع الرياض</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addBranchAdminForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">الفرع</label>
+                                    <input type="text" class="form-control" value="الرياض - الفرع الرئيسي" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="branchAdminFullName" class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-control" id="branchAdminFullName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="branchAdminEmail" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="branchAdminEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="branchAdminPassword" class="form-label">كلمة المرور</label>
+                                    <input type="password" class="form-control" id="branchAdminPassword" required>
+                                    <div class="form-text">يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="branchAdminRole" class="form-label">الوظيفة</label>
+                                    <select class="form-select" id="branchAdminRole" required>
+                                        <option value="">اختر الوظيفة</option>
+                                        <option value="manager">مدير فرع</option>
+                                        <option value="supervisor">مشرف</option>
+                                        <option value="staff">موظف</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="branchAdminDepartment" class="form-label">القسم</label>
+                                    <select class="form-select" id="branchAdminDepartment" required>
+                                        <option value="">اختر القسم</option>
+                                        <option value="sales">المبيعات</option>
+                                        <option value="warehouse">المخازن</option>
+                                        <option value="reception">الاستقبال</option>
+                                        <option value="customer-service">خدمة العملاء</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="branchAdminAvatar" class="form-label">صورة الموظف</label>
+                                    <input class="form-control" type="file" id="branchAdminAvatar" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchAdminPermissions" class="form-label">الصلاحيات</label>
+                            <div class="border p-3 rounded">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="branchPermInventory" checked>
+                                            <label class="form-check-label" for="branchPermInventory">
+                                                إدارة المخزون
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="branchPermSales">
+                                            <label class="form-check-label" for="branchPermSales">
+                                                إدارة المبيعات
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="branchPermReturns">
+                                            <label class="form-check-label" for="branchPermReturns">
+                                                إدارة المرتجعات
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="branchPermReports">
+                                            <label class="form-check-label" for="branchPermReports">
+                                                عرض التقارير
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" form="addBranchAdminForm" class="btn btn-primary">حفظ الموظف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تعديل موظف -->
+    <div class="modal fade" id="editBranchAdminModal" tabindex="-1" aria-labelledby="editBranchAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="editBranchAdminModalLabel">تعديل موظف فرع الرياض</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editBranchAdminForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">الفرع</label>
+                                    <input type="text" class="form-control" value="الرياض - الفرع الرئيسي" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editBranchAdminFullName" class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-control" id="editBranchAdminFullName" value="خالد أحمد" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editBranchAdminEmail" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="editBranchAdminEmail" value="khalid@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editBranchAdminPassword" class="form-label">كلمة المرور (اتركها فارغة إذا لم ترد التغيير)</label>
+                                    <input type="password" class="form-control" id="editBranchAdminPassword">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="editBranchAdminRole" class="form-label">الوظيفة</label>
+                                    <select class="form-select" id="editBranchAdminRole" required>
+                                        <option value="manager" selected>مدير فرع</option>
+                                        <option value="supervisor">مشرف</option>
+                                        <option value="staff">موظف</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editBranchAdminDepartment" class="form-label">القسم</label>
+                                    <select class="form-select" id="editBranchAdminDepartment" required>
+                                        <option value="management" selected>الإدارة</option>
+                                        <option value="sales">المبيعات</option>
+                                        <option value="warehouse">المخازن</option>
+                                        <option value="reception">الاستقبال</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editBranchAdminAvatar" class="form-label">صورة الموظف</label>
+                                    <input class="form-control" type="file" id="editBranchAdminAvatar" accept="image/*">
+                                    <div class="mt-2 text-center">
+                                        <img src="https://via.placeholder.com/150" alt="صورة الموظف الحالية" class="img-thumbnail" width="150">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الصلاحيات</label>
+                            <div class="border p-3 rounded">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="editBranchPermInventory" checked>
+                                            <label class="form-check-label" for="editBranchPermInventory">
+                                                إدارة المخزون
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="editBranchPermSales" checked>
+                                            <label class="form-check-label" for="editBranchPermSales">
+                                                إدارة المبيعات
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="editBranchPermReturns" checked>
+                                            <label class="form-check-label" for="editBranchPermReturns">
+                                                إدارة المرتجعات
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="editBranchPermReports" checked>
+                                            <label class="form-check-label" for="editBranchPermReports">
+                                                عرض التقارير
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" form="editBranchAdminForm" class="btn btn-primary">حفظ التعديلات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث الصلاحيات حسب نوع الموظف
+            document.getElementById('branchAdminRole').addEventListener('change', function() {
+                const role = this.value;
+                
+                if (role === 'manager') {
+                    document.getElementById('branchPermInventory').checked = true;
+                    document.getElementById('branchPermSales').checked = true;
+                    document.getElementById('branchPermReturns').checked = true;
+                    document.getElementById('branchPermReports').checked = true;
+                } else if (role === 'supervisor') {
+                    document.getElementById('branchPermInventory').checked = true;
+                    document.getElementById('branchPermSales').checked = true;
+                    document.getElementById('branchPermReturns').checked = false;
+                    document.getElementById('branchPermReports').checked = false;
+                } else if (role === 'staff') {
+                    document.getElementById('branchPermInventory').checked = false;
+                    document.getElementById('branchPermSales').checked = true;
+                    document.getElementById('branchPermReturns').checked = false;
+                    document.getElementById('branchPermReports').checked = false;
+                }
+            });
+            
+            // يمكنك إضافة المزيد من الأكواد هنا
+        });
+ 
+    // ✅ تمييز الرابط النشط في قائمة التنقل
+    const currentPage = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.nav-link').forEach(link => {
+        if(link.getAttribute('href') === currentPage){
+            link.classList.add('active');
+        }
+    });
+
+    </script>
+</body>
+</html>
